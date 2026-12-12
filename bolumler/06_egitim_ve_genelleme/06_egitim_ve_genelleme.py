@@ -1,6 +1,7 @@
 # Bölüm 6 — Eğitim döngüsü ve genelleme: aşırı öğrenen bir modeli iyileştirmek
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 12 Aralık 2026'da üretildi.
+# Not: Kod kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
 
 # %% 6.1 Daha gerçekçi bir öğrenci veri seti
 import copy
@@ -107,7 +108,8 @@ print(f"MAE (puan) | eğitim: {mae_puan(buyuk, X_egitim_o, y_egitim_o):.2f} "
 plt.figure(figsize=(7, 4))
 plt.plot(gecmis_buyuk["egitim"], label="Eğitim")
 plt.plot(gecmis_buyuk["dogrulama"], label="Doğrulama")
-plt.axvline(en_iyi, color="gray", linestyle="--", label=f"En düşük doğrulama kaybı (dönem {en_iyi})")
+plt.axvline(en_iyi, color="gray", linestyle="--",
+            label=f"En düşük doğrulama kaybı (dönem {en_iyi})")
 plt.ylim(0, 0.4); plt.xlabel("Dönem"); plt.ylabel("Kayıp (MSE, ölçekli)")
 plt.legend(); plt.title("Şekil 6.1 Aşırı öğrenen modelin kayıp eğrileri")
 plt.savefig("sekil_6_1_asiri_ogrenme.png", dpi=200, bbox_inches="tight"); plt.close()
@@ -115,11 +117,13 @@ plt.savefig("sekil_6_1_asiri_ogrenme.png", dpi=200, bbox_inches="tight"); plt.cl
 # %% 6.5 Kapasite: doğrusal model ile karşılaştırma
 torch.manual_seed(42)
 dogrusal = nn.Linear(8, 1)
-egit(dogrusal, torch.optim.AdamW(dogrusal.parameters(), lr=1e-2, weight_decay=0.0), donem_sayisi=300)
+egit(dogrusal, torch.optim.AdamW(dogrusal.parameters(), lr=1e-2, weight_decay=0.0),
+     donem_sayisi=300)
 
 print("Model            | Eğitim MAE | Doğrulama MAE")
 for ad, m in [("Doğrusal (9 p.)", dogrusal), ("Büyük ağ (17.793 p.)", buyuk)]:
-    print(f"{ad:<20} | {mae_puan(m, X_egitim_o, y_egitim_o):10.2f} | {mae_puan(m, X_dogr_o, y_dogr_o):13.2f}")
+    print(f"{ad:<20} | {mae_puan(m, X_egitim_o, y_egitim_o):10.2f} "
+          f"| {mae_puan(m, X_dogr_o, y_dogr_o):13.2f}")
 
 # %% 6.6 Ağırlık azaltma (weight decay)
 sonuclar = {}
@@ -128,7 +132,8 @@ for lam in [0.0, 0.3, 1.0, 3.0, 10.0]:
     m = PuanAgi()
     egit(m, torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=lam))
     sonuclar[lam] = (mae_puan(m, X_egitim_o, y_egitim_o), mae_puan(m, X_dogr_o, y_dogr_o))
-    print(f"λ = {lam:4.1f} | eğitim MAE: {sonuclar[lam][0]:.2f} | doğrulama MAE: {sonuclar[lam][1]:.2f}")
+    print(f"λ = {lam:4.1f} | eğitim MAE: {sonuclar[lam][0]:.2f} "
+          f"| doğrulama MAE: {sonuclar[lam][1]:.2f}")
 
 lamlar = list(sonuclar)
 plt.figure(figsize=(7, 4))
@@ -151,9 +156,17 @@ for p in [0.2, 0.3, 0.5]:
     m = PuanAgi(seyreltme=p)
     egit(m, torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=0.0))
     sonuclar[f"p={p}"] = (mae_puan(m, X_egitim_o, y_egitim_o), mae_puan(m, X_dogr_o, y_dogr_o))
-    print(f"p = {p} | eğitim MAE: {sonuclar[f'p={p}'][0]:.2f} | doğrulama MAE: {sonuclar[f'p={p}'][1]:.2f}")
+    print(f"p = {p} | eğitim MAE: {sonuclar[f'p={p}'][0]:.2f} "
+          f"| doğrulama MAE: {sonuclar[f'p={p}'][1]:.2f}")
 
-# %% 6.8-6.9 Öğrenme oranı zamanlayıcı ve erken durdurma
+# %% 6.8 Öğrenme oranı zamanlayıcı
+torch.manual_seed(42)
+son_model = PuanAgi()
+iyilestirici = torch.optim.AdamW(son_model.parameters(), lr=1e-3, weight_decay=3.0)
+zamanlayici = torch.optim.lr_scheduler.ReduceLROnPlateau(
+    iyilestirici, factor=0.5, patience=20)
+
+# %% 6.9 Erken durdurma
 def egit_erken_durdur(model, iyilestirici, zamanlayici, sabir=100, en_cok=1000, tohum=1):
     uretec = torch.Generator().manual_seed(tohum)
     gecmis = {"egitim": [], "dogrulama": [], "lr": []}
@@ -176,19 +189,14 @@ def egit_erken_durdur(model, iyilestirici, zamanlayici, sabir=100, en_cok=1000, 
     model.load_state_dict(en_iyi_durum)              # en iyi ağırlıklara dön
     return gecmis
 
-torch.manual_seed(42)
-son_model = PuanAgi()
-iyilestirici = torch.optim.AdamW(son_model.parameters(), lr=1e-3, weight_decay=3.0)
-zamanlayici = torch.optim.lr_scheduler.ReduceLROnPlateau(iyilestirici, factor=0.5, patience=20)
 gecmis_son = egit_erken_durdur(son_model, iyilestirici, zamanlayici)
-
 print(f"Eğitim {len(gecmis_son['dogrulama'])} dönemde durdu; "
       f"en iyi dönem: {gecmis_son['en_iyi_donem']}")
 print(f"Öğrenme oranı: {gecmis_son['lr'][0]:.0e} -> {gecmis_son['lr'][-1]:.1e}")
-sonuclar["λ=3 + zamanlayıcı + erken durdurma"] = (
-    mae_puan(son_model, X_egitim_o, y_egitim_o), mae_puan(son_model, X_dogr_o, y_dogr_o))
-print(f"MAE (puan) | eğitim: {sonuclar['λ=3 + zamanlayıcı + erken durdurma'][0]:.2f} "
-      f"| doğrulama: {sonuclar['λ=3 + zamanlayıcı + erken durdurma'][1]:.2f}")
+ad = "λ=3 + zamanlayıcı + erken durdurma"
+sonuclar[ad] = (mae_puan(son_model, X_egitim_o, y_egitim_o),
+                mae_puan(son_model, X_dogr_o, y_dogr_o))
+print(f"MAE (puan) | eğitim: {sonuclar[ad][0]:.2f} | doğrulama: {sonuclar[ad][1]:.2f}")
 
 fig, (ust, alt) = plt.subplots(2, 1, figsize=(7, 6), sharex=True)
 ust.plot(gecmis_son["egitim"], label="Eğitim")
@@ -209,7 +217,7 @@ for ad, (e, d) in sorted(sonuclar.items(), key=lambda s: s[1][1]):
     print(f"{ad:<36} | eğitim MAE: {e:5.2f} | doğrulama MAE: {d:5.2f}")
 
 test_mae = mae_puan(son_model, X_test_o, y_test_o)
-print(f"\nSeçilen model, test kümesi ({len(test_idx)} öğrenci): MAE {test_mae:.2f} puan")
+print(f"Seçilen model, test kümesi ({len(test_idx)} öğrenci): MAE {test_mae:.2f} puan")
 
 def gercek_kural(x):
     """Veriyi ürettiğimiz kuralın gürültüsüz hâli; yalnızca sentetik veride bilinir."""
