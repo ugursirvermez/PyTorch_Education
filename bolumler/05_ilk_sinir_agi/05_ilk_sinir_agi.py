@@ -1,6 +1,6 @@
 # Bölüm 5 — nn.Module ile ilk sinir ağı: sınav puanı tahmini
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
-# Not: Bu dosya henüz çalıştırılmadı; çıktılar kitaba ilk çalıştırmadan sonra eklenecek.
+# Not: Çıktılar PyTorch 2.15.0 (CPU) ile 12 Aralık 2026'da üretildi.
 
 # %% 5.1 Sentetik öğrenci verisi
 import torch
