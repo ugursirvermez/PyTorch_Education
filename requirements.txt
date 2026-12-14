@@ -1,0 +1,7 @@
+# PyTorch ile Derin Öğrenme — kitabın kodunun sınandığı sürümler (14 Aralık 2026).
+# Kurulum ayrıntıları ve CUDA/MPS notları için kitabın 2. bölümüne bakın.
+# GPU sürümü için torch'u https://pytorch.org/get-started/locally/ sayfasındaki komutla kurun.
+torch==2.15.0
+numpy==2.5.3
+matplotlib==3.11.2
+jupyter
