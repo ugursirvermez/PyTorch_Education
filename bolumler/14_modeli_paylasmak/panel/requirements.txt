@@ -1,0 +1,5 @@
+# Öğretmen paneli için gerekenler (PyTorch gerekmez)
+onnxruntime==1.29.0
+numpy==2.5.3
+pandas==3.0.5
+gradio==6.33.0
