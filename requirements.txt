@@ -12,3 +12,5 @@ onnx==1.23.2
 onnxscript==0.7.2
 onnxruntime==1.29.0
 gradio==6.33.0
+# Bölüm 15: pekiştirmeli öğrenme ortamı
+gymnasium==1.4.0
