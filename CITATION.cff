@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >
+  Bu depodaki kodu kullanıyorsanız lütfen aşağıdaki şekilde kaynak gösterin.
+  If you use the code in this repository, please cite it as below.
+title: "PyTorch ile Derin Öğrenme: kitabın kodu ve defterleri"
+abstract: >
+  Companion code for the Turkish textbook "PyTorch ile Derin Öğrenme" (Deep Learning
+  with PyTorch), written for graduate students in educational technology and
+  third- and fourth-year computer science students. Fifteen chapters and two
+  appendices, each as a Jupyter notebook with an education-themed project, plus the
+  pytorch_egitim package and its tests. Student data in the book is synthetic and
+  generated with fixed seeds.
+type: software
+authors:
+  - family-names: Sirvermez
+    given-names: Uğur
+    affiliation: Bursa Uludağ Üniversitesi
+    orcid: "https://orcid.org/0000-0001-7266-6408"
+version: "2.0.0-dev"
+repository-code: "https://github.com/ugursirvermez/pytorch_education"
+license:
+  - MIT
+  - CC-BY-NC-SA-4.0
+keywords:
+  - PyTorch
+  - deep learning
+  - machine learning
+  - educational technology
+  - textbook
+  - Turkish
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.19015554"
+    description: "Önceki sürümün (v1) Zenodo kaydı / Zenodo record of the earlier version (v1)"
