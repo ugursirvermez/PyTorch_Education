@@ -134,14 +134,14 @@ def egit_ve_olc(egitim_yukleyici, olcum_yukleyici, donem=25, tohum=3):
     return model, dogru / toplam
 
 def ogrenciye_gore_bol(ogrenciler):
-    """8.5'teki bölme: tohum 1 ile 8/2/2 öğrenci."""
+    """8.6'daki bölme: tohum 1 ile 8/2/2 öğrenci."""
     sira = torch.randperm(len(ogrenciler), generator=torch.Generator().manual_seed(1)).tolist()
     return ([ogrenciler[i] for i in sira[:8]], [ogrenciler[i] for i in sira[8:10]],
             [ogrenciler[i] for i in sira[10:]])
 
 def bolme_karsilastir(tum, egitim_ogr, dogrulama_ogr, deg_donusum, tohum_bolme=1, tohum_egitim=3,
                       veri_kur=None):
-    """8.8'deki karşılaştırma: artırmasız, 320/80 örnekli iki eğitim."""
+    """8.9'daki karşılaştırma: artırmasız, 320/80 örnekli iki eğitim."""
     r_egitim, r_dogrulama, _ = random_split(tum, [320, 80, 80],
                                             generator=torch.Generator().manual_seed(tohum_bolme))
     deg_egitim = veri_kur(egitim_ogr, deg_donusum)
@@ -225,7 +225,7 @@ class RastgeleAfinOlcekli(RastgeleAfin):
 if VERI_VAR:
     olcekli_donusum = Birlestir([RastgeleAfinOlcekli(15, 4), TensoreCevir(), Normallestir(ORT, SS)])
     sonuc3 = {}
-    for ad, donusum in [("döndürme + kaydırma (8.7)", egitim_donusum),
+    for ad, donusum in [("döndürme + kaydırma (8.8)", egitim_donusum),
                         ("+ ölçekleme", olcekli_donusum)]:
         torch.manual_seed(0)
         yuk = DataLoader(CizimVeriSeti(KOK, egitim_ogr, donusum), batch_size=32, shuffle=True,
@@ -233,7 +233,7 @@ if VERI_VAR:
         _, sonuc3[ad] = egit_ve_olc(yuk, dogrulama_yukleyici)
         print(f"{ad:<27}: doğrulama doğruluğu {sonuc3[ad]:.3f}")
     print("Not: 80 çizimlik doğrulamada her çizim 0.0125 eder; küçük farklar tohuma bağlıdır.")
-    print("Not: Bölümdeki 0.512, 8.6'da next(iter(...)) ile bir kez ilerletilmiş yükleyiciden")
+    print("Not: Bölümdeki 0.512, 8.7'de next(iter(...)) ile bir kez ilerletilmiş yükleyiciden")
     print("geliyor; burada iki eğitim de yeni kurulan (tohum 2) yükleyiciyle başlıyor.")
     sure()
 

@@ -4,7 +4,7 @@
 # Not: Kod kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
 # Not: "Öğrenci çizimleri" kodla üretilmiştir; gerçek öğrencilere ait değildir.
 
-# %% 8.1 Sanal öğrencilerin çizimleri
+# %% 8.2 Sanal öğrencilerin çizimleri
 import csv, math
 from collections import Counter
 from pathlib import Path
@@ -56,7 +56,7 @@ print({k: round(v, 2) if isinstance(v, float) else v for k, v in ornek_stil.item
 cizim = sekil_ciz("yildiz", ornek_stil, g)
 print(cizim.size, cizim.mode, "mürekkepli piksel:", int((np.array(cizim) < 128).sum()))
 
-# %% 8.2 Veri setini diske yazmak
+# %% 8.3 Veri setini diske yazmak
 def veri_setini_yaz(kok, ogrenci_sayisi=12, cizim_basina=10, tohum=8):
     """Her öğrenci için sınıf başına cizim_basina çizim üretir, PNG ve etiketler.csv yazar."""
     g = torch.Generator().manual_seed(tohum)
@@ -81,7 +81,7 @@ print("Yazılan çizim:", veri_setini_yaz(KOK))
 print(sorted(p.name for p in KOK.iterdir()))
 print((KOK / "etiketler.csv").read_text(encoding="utf-8").splitlines()[:4])
 
-# %% 8.3 Dataset sınıfı
+# %% 8.4 Dataset sınıfı
 class CizimVeriSeti(Dataset):
     """etiketler.csv dosyasını okuyup (görüntü, etiket) çiftleri döndürür."""
     def __init__(self, kok, ogrenciler=None, donusum=None):
@@ -107,7 +107,7 @@ print(Counter(s["sinif"] for s in ham.satirlar))
 goruntu, etiket = ham[155]
 print(type(goruntu).__name__, goruntu.size, goruntu.mode, "etiket:", etiket, SINIFLAR[etiket])
 
-# %% 8.3 Örnekleri görmek
+# %% 8.4 Örnekleri görmek
 fig, eksen = plt.subplots(4, 6, figsize=(7.5, 5.2))
 for satir, sinif in enumerate(SINIFLAR):
     for sutun, ogr in enumerate(["ogr01", "ogr03", "ogr05", "ogr07", "ogr09", "ogr11"]):
@@ -119,7 +119,7 @@ fig.tight_layout()
 fig.savefig("sekil_8_1_ornekler.png", dpi=150)
 plt.close(fig)
 
-# %% 8.4 Dönüşümler
+# %% 8.5 Dönüşümler
 class TensoreCevir:
     """PIL görüntüsünü [1, 64, 64] biçiminde, mürekkep 1 zemin 0 olan tensöre çevirir."""
     def __call__(self, goruntu):
@@ -153,7 +153,7 @@ x, y = CizimVeriSeti(KOK, donusum=TensoreCevir())[155]
 print(x.shape, x.dtype, "en küçük", x.min().item(), "en büyük", x.max().item())
 print("Mürekkep oranı:", round(x.mean().item(), 3))
 
-# %% 8.4 Veri artırmayı görmek
+# %% 8.5 Veri artırmayı görmek
 torch.manual_seed(0)
 kaynak = ham[155][0]
 fig, eksen = plt.subplots(1, 6, figsize=(9, 1.8))
@@ -167,7 +167,7 @@ fig.tight_layout()
 fig.savefig("sekil_8_2_artirma.png", dpi=150)
 plt.close(fig)
 
-# %% 8.5 Öğrenciye göre bölmek
+# %% 8.6 Öğrenciye göre bölmek
 ogrenciler = sorted({s["ogrenci"] for s in ham.satirlar})
 sira = torch.randperm(len(ogrenciler), generator=torch.Generator().manual_seed(1)).tolist()
 egitim_ogr = [ogrenciler[i] for i in sira[:8]]
@@ -181,7 +181,7 @@ yigin = torch.stack([x for x, _ in CizimVeriSeti(KOK, egitim_ogr, TensoreCevir()
 ORT, SS = yigin.mean().item(), yigin.std().item()
 print(f"Eğitim yığını {tuple(yigin.shape)}, ortalama {ORT:.4f}, std {SS:.4f}")
 
-# %% 8.5 Eğitim ve değerlendirme dönüşümleri
+# %% 8.6 Eğitim ve değerlendirme dönüşümleri
 egitim_donusum = Birlestir([RastgeleAfin(15, 4), TensoreCevir(), Normallestir(ORT, SS)])
 deg_donusum = Birlestir([TensoreCevir(), Normallestir(ORT, SS)])
 egitim_veri = CizimVeriSeti(KOK, egitim_ogr, egitim_donusum)
@@ -189,7 +189,7 @@ dogrulama_veri = CizimVeriSeti(KOK, dogrulama_ogr, deg_donusum)
 test_veri = CizimVeriSeti(KOK, test_ogr, deg_donusum)
 print(len(egitim_veri), len(dogrulama_veri), len(test_veri))
 
-# %% 8.6 DataLoader
+# %% 8.7 DataLoader
 egitim_yukleyici = DataLoader(egitim_veri, batch_size=32, shuffle=True,
                               generator=torch.Generator().manual_seed(2))
 dogrulama_yukleyici = DataLoader(dogrulama_veri, batch_size=64)
@@ -200,7 +200,7 @@ print("X:", tuple(X.shape), X.dtype, " Y:", tuple(Y.shape), Y.dtype)
 print("İlk yığındaki sınıf sayıları:", torch.bincount(Y, minlength=4).tolist())
 print("Doğrulama yığınlarının boyu:", [len(y) for _, y in dogrulama_yukleyici])
 
-# %% 8.7 Hattı uçtan uca sınamak
+# %% 8.8 Hattı uçtan uca sınamak
 def egit_ve_olc(egitim_yukleyici, olcum_yukleyici, donem=25, tohum=3):
     torch.manual_seed(tohum)
     model = nn.Sequential(nn.Flatten(), nn.Linear(BOYUT * BOYUT, 128), nn.ReLU(),
@@ -222,7 +222,7 @@ def egit_ve_olc(egitim_yukleyici, olcum_yukleyici, donem=25, tohum=3):
 model, dogruluk = egit_ve_olc(egitim_yukleyici, dogrulama_yukleyici)
 print(f"Doğrulama doğruluğu (yeni öğrenciler): {dogruluk:.3f}")
 
-# %% 8.8 Rastgele bölmenin yanılttığı yer
+# %% 8.9 Rastgele bölmenin yanılttığı yer
 tum = CizimVeriSeti(KOK, donusum=deg_donusum)
 r_egitim, r_dogrulama, _ = random_split(tum, [320, 80, 80], generator=torch.Generator().manual_seed(1))
 ogr_r_egitim = {tum.satirlar[i]["ogrenci"] for i in r_egitim.indices}
@@ -237,7 +237,7 @@ for ad, e_veri, d_veri in [("rastgele bölme", r_egitim, r_dogrulama),
     _, sonuclar[ad] = egit_ve_olc(e_y, DataLoader(d_veri, batch_size=64))
     print(f"{ad:>15}: doğrulama doğruluğu {sonuclar[ad]:.3f}")
 
-# %% 8.9 Veri kartı
+# %% 8.10 Veri kartı
 kart = f"""# Veri kartı: Sanal öğrenci çizimleri (sürüm 1.0, 14 Aralık 2026)
 - Amaç: Bölüm 8-9'da veri hattı ve görüntü sınıflandırma alıştırması.
 - Oluşturan: kitabın 08_veri_seti.py kodu (tohum 8); gerçek öğrenci çizimi içermez.

@@ -1,13 +1,13 @@
 # Bölüm 10 — Transfer öğrenme: hazır bir modeli yeni bir işe uyarlamak
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 14 Aralık 2026'da üretildi.
-# Not: 10.0 hücresi Bölüm 8'in veri hattını, Bölüm 9'un CizimCNN'ini, eğitim işlevlerini ve
+# Not: 10.1 hücresi Bölüm 8'in veri hattını, Bölüm 9'un CizimCNN'ini, eğitim işlevlerini ve
 #      Quick, Draw! alt kümesini aynen yeniden kurar ve kitapta gösterilmez. Bölüm 9'da kaydedilen
 #      ağırlıklar yoksa Bölüm 9'daki eğitimi aynı tohumlarla yeniden yapar.
 #      Diğer hücreler kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
 # Not: Quick, Draw! verisi Google'ındır (CC BY 4.0) ve depoya konmaz.
 
-# %% 10.0 Bölüm 8 ve 9'dan gelenler (kitapta gösterilmez)
+# %% 10.1 Bölüm 8 ve 9'dan gelenler (kitapta gösterilmez)
 import csv, io, math, urllib.parse, urllib.request
 from pathlib import Path
 import numpy as np
@@ -219,14 +219,14 @@ if not HAZIR_YOL.exists():                       # Bölüm 9'daki eğitimi aynen
     torch.save(qd_model.state_dict(), HAZIR_YOL)
 print("Hazır ağırlıklar:", HAZIR_YOL)
 
-# %% 10.1 Hazır modeli yüklemek
+# %% 10.2 Hazır modeli yüklemek
 durum = torch.load(HAZIR_YOL, weights_only=True)
 print("Kayıttaki tensörler:", len(durum), "|", list(durum)[:2], "...")
 hazir = CizimCNN(sinif_sayisi=10)
 print(hazir.load_state_dict(durum))
 print(f"Quick, Draw! test doğruluğu: {dogruluk(hazir, qd_test):.3f}")
 
-# %% 10.2 Çizimleri hazır modelin biçimine getirmek
+# %% 10.3 Çizimleri hazır modelin biçimine getirmek
 class Kucult:
     """[1, 64, 64] tensörü alan ortalamasıyla [1, boyut, boyut] boyuna indirir."""
     def __init__(self, boyut=28):
@@ -241,7 +241,7 @@ a_dogrulama = CizimVeriSeti(KOK, dogrulama_ogr, a_deg_donusum)
 x, y = a_dogrulama[0]
 print("Bir örnek:", tuple(x.shape), SINIFLAR[y], "| zemin:", round(x.min().item(), 3))
 
-# %% 10.2 İki veriyi yan yana görmek
+# %% 10.3 İki veriyi yan yana görmek
 qd_ad = list(QD_SINIFLAR.values())
 kucuk = CizimVeriSeti(KOK, dogrulama_ogr, Birlestir([TensoreCevir(), Kucult()]))
 print("Mürekkep oranı, Quick, Draw!:", round((X_qd > 0.5).float().mean().item(), 3),
@@ -258,7 +258,7 @@ fig.tight_layout()
 fig.savefig("sekil_10_1_iki_veri.png", dpi=150)
 plt.close(fig)
 
-# %% 10.3 Hiç eğitmeden denemek
+# %% 10.4 Hiç eğitmeden denemek
 ortak = [qd_ad.index(s) for s in SINIFLAR]
 print("Ortak sınıfların Quick, Draw! sıraları:", ortak)
 
@@ -273,7 +273,7 @@ def ortak_sinif_dogrulugu(model, veri):
 print(f"Hazır model, 28x28 ve Quick, Draw! normalleştirmesi: {ortak_sinif_dogrulugu(hazir, a_dogrulama):.3f}")
 print(f"Hazır model, 64x64 ve Bölüm 8 normalleştirmesi:      {ortak_sinif_dogrulugu(hazir, dogrulama_veri):.3f}")
 
-# %% 10.4 Hazır modeli öznitelik çıkarıcı olarak kullanmak
+# %% 10.5 Hazır modeli öznitelik çıkarıcı olarak kullanmak
 def aktarim_modeli(dondur):
     """Hazır ağırlıkları yükler, son katmanı dört sınıflı yeni bir katmanla değiştirir."""
     model = CizimCNN(sinif_sayisi=10)
@@ -293,7 +293,7 @@ a_dogrulama_yuk = DataLoader(a_dogrulama, batch_size=64)
 egit(ozc, a_egitim_yuk, donem=25, iyilestirici=torch.optim.Adam(egitilecek, lr=1e-3))
 print(f"Öznitelik çıkarıcı: doğrulama doğruluğu {dogruluk(ozc, a_dogrulama_yuk):.3f}")
 
-# %% 10.5 İnce ayar
+# %% 10.6 İnce ayar
 torch.manual_seed(3)
 ince = aktarim_modeli(dondur=False)
 iyilestirici = torch.optim.Adam([{"params": ince.oznitelik.parameters(), "lr": 1e-4},
@@ -301,7 +301,7 @@ iyilestirici = torch.optim.Adam([{"params": ince.oznitelik.parameters(), "lr": 1
 egit(ince, a_egitim_yuk, donem=25, iyilestirici=iyilestirici)
 print(f"İnce ayar:          doğrulama doğruluğu {dogruluk(ince, a_dogrulama_yuk):.3f}")
 
-# %% 10.6 Üç yöntemi kuran işlev
+# %% 10.7 Üç yöntemi kuran işlev
 def kur(yontem):
     """'sifirdan', 'ozc' (öznitelik çıkarıcı) ya da 'ince' (ince ayar) için model ve iyileştirici."""
     if yontem == "sifirdan":
@@ -323,7 +323,7 @@ def deney(yontem, ogrenci_sayisi, tekrar):
     egit(model, yuk, donem=250 // len(yuk), iyilestirici=iyilestirici)
     return dogruluk(model, a_dogrulama_yuk)
 
-# %% 10.6 Az veride karşılaştırma
+# %% 10.7 Az veride karşılaştırma
 YONTEMLER = {"sifirdan": "Sıfırdan", "ozc": "Öznitelik çıkarıcı", "ince": "İnce ayar"}
 SAYILAR = [1, 2, 4, 8]
 sonuc = {y: [[deney(y, n, r) for r in range(5)] for n in SAYILAR] for y in YONTEMLER}
@@ -343,7 +343,7 @@ fig.tight_layout()
 fig.savefig("sekil_10_2_az_veri.png", dpi=150)
 plt.close(fig)
 
-# %% 10.7 torchvision'daki hazır modeller (bu ortamda çalıştırılmadı)
+# %% 10.8 torchvision'daki hazır modeller (bu ortamda çalıştırılmadı)
 def resnet_hazirla(sinif_sayisi):
     """ImageNet'te eğitilmiş ResNet-18'i öznitelik çıkarıcı olarak hazırlar."""
     from torchvision.models import resnet18, ResNet18_Weights
@@ -354,7 +354,7 @@ def resnet_hazirla(sinif_sayisi):
     model.fc = nn.Linear(model.fc.in_features, sinif_sayisi)
     return model, agirliklar.transforms()
 
-# %% 10.8 Test kümesi
+# %% 10.9 Test kümesi
 a_test = CizimVeriSeti(KOK, test_ogr, a_deg_donusum)
 print("Test öğrencileri:", sorted(test_ogr))
 print(f"Öznitelik çıkarıcı, test doğruluğu: {dogruluk(ozc, DataLoader(a_test, batch_size=64)):.3f}")

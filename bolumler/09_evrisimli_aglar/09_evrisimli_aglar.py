@@ -1,11 +1,11 @@
 # Bölüm 9 — Evrişimli sinir ağları: el çizimi şekil ve sembolleri tanımak
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 14 Aralık 2026'da üretildi.
-# Not: 9.0 hücresi Bölüm 8'in veri hattını aynen yeniden kurar ve kitapta gösterilmez.
+# Not: 9.1 hücresi Bölüm 8'in veri hattını aynen yeniden kurar ve kitapta gösterilmez.
 #      Diğer hücreler kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
-# Not: Quick, Draw! verisi Google'ındır (CC BY 4.0) ve depoya konmaz; 9.8 hücresi indirir.
+# Not: Quick, Draw! verisi Google'ındır (CC BY 4.0) ve depoya konmaz; 9.9 hücresi indirir.
 
-# %% 9.0 Bölüm 8'in veri hattı (kitapta gösterilmez)
+# %% 9.1 Bölüm 8'in veri hattı (kitapta gösterilmez)
 import csv, io, math, urllib.parse, urllib.request
 from pathlib import Path
 import numpy as np
@@ -137,7 +137,7 @@ test_veri = CizimVeriSeti(KOK, test_ogr, deg_donusum)
 print("Bölüm 8 verisi hazır:", len(egitim_veri), len(dogrulama_veri), len(test_veri),
       "| test öğrencileri:", sorted(test_ogr))
 
-# %% 9.1 Tam bağlantılı ağın iki sorunu
+# %% 9.2 Tam bağlantılı ağın iki sorunu
 mlp = nn.Sequential(nn.Flatten(), nn.Linear(64 * 64, 128), nn.ReLU(), nn.Linear(128, 4))
 print("Bölüm 8'deki ağın parametre sayısı:", sum(p.numel() for p in mlp.parameters()))
 
@@ -146,7 +146,7 @@ kaymis = torch.roll(x, shifts=(0, 6), dims=(1, 2))            # 6 piksel sağa k
 benzerlik = F.cosine_similarity(x.flatten(), kaymis.flatten(), dim=0)
 print(f"Aynı yıldız, 6 piksel kaymış: piksel vektörlerinin kosinüs benzerliği {benzerlik:.3f}")
 
-# %% 9.2 Evrişimi elle hesaplamak
+# %% 9.3 Evrişimi elle hesaplamak
 def evrisim2d(goruntu, cekirdek):
     """Dolgusuz, adımı 1 olan iki boyutlu evrişim (çapraz ilinti)."""
     k = cekirdek.shape[0]
@@ -165,7 +165,7 @@ print(elle)
 hazir = F.conv2d(kucuk.view(1, 1, 6, 6), dikey_kenar.view(1, 1, 3, 3))
 print("F.conv2d ile aynı mı?", torch.equal(elle, hazir[0, 0]))
 
-# %% 9.2 Çıktının boyu
+# %% 9.3 Çıktının boyu
 def cikti_boyu(n, k, dolgu=0, adim=1):
     return (n + 2 * dolgu - k) // adim + 1
 
@@ -174,7 +174,7 @@ for k, dolgu, adim in [(3, 0, 1), (3, 1, 1), (5, 2, 1), (3, 1, 2)]:
     gercek = katman(torch.zeros(1, 1, 64, 64)).shape[-1]
     print(f"k={k} dolgu={dolgu} adım={adim}: formül {cikti_boyu(64, k, dolgu, adim)}, PyTorch {gercek}")
 
-# %% 9.3 Elle tasarlanmış çekirdekler
+# %% 9.4 Elle tasarlanmış çekirdekler
 kare = CizimVeriSeti(KOK, donusum=TensoreCevir())[180][0]    # ogr05'in bir karesi
 yatay_kenar = dikey_kenar.T
 haritalar = F.conv2d(kare.unsqueeze(0), torch.stack([dikey_kenar, yatay_kenar]).unsqueeze(1),
@@ -192,7 +192,7 @@ fig.tight_layout()
 fig.savefig("sekil_9_1_cekirdekler.png", dpi=150)
 plt.close(fig)
 
-# %% 9.4 nn.Conv2d katmanı
+# %% 9.5 nn.Conv2d katmanı
 conv1 = nn.Conv2d(in_channels=1, out_channels=8, kernel_size=3, padding=1)
 print("Ağırlık:", tuple(conv1.weight.shape), " sapma:", tuple(conv1.bias.shape),
       " parametre:", sum(p.numel() for p in conv1.parameters()))
@@ -201,7 +201,7 @@ conv2 = nn.Conv2d(8, 16, kernel_size=3, padding=1)
 print("İkinci katman ağırlığı:", tuple(conv2.weight.shape),
       " parametre:", sum(p.numel() for p in conv2.parameters()))
 
-# %% 9.5 Havuzlama
+# %% 9.6 Havuzlama
 harita = torch.tensor([[1., 3., 0., 2.],
                        [4., 2., 1., 0.],
                        [0., 1., 5., 6.],
@@ -210,7 +210,7 @@ print(nn.MaxPool2d(2)(harita.view(1, 1, 4, 4))[0, 0])
 kaymis_harita = torch.roll(harita, shifts=1, dims=1)
 print(nn.MaxPool2d(2)(kaymis_harita.view(1, 1, 4, 4))[0, 0])
 
-# %% 9.6 CizimCNN
+# %% 9.7 CizimCNN
 class CizimCNN(nn.Module):
     """Üç evrişim bloğu, küresel ortalama havuzlama ve tek doğrusal katman."""
     def __init__(self, sinif_sayisi, kanallar=(16, 32, 64)):
@@ -235,7 +235,7 @@ for katman in list(model.oznitelik) + [model.havuz]:
     if not isinstance(katman, nn.ReLU):
         print(f"{type(katman).__name__:>17} → {tuple(x.shape)}")
 
-# %% 9.7 Eğitim ve ölçme işlevleri
+# %% 9.8 Eğitim ve ölçme işlevleri
 def egit(model, yukleyici, donem, iyilestirici=None):
     if iyilestirici is None:
         iyilestirici = torch.optim.Adam(model.parameters(), lr=1e-3)
@@ -257,7 +257,7 @@ def dogruluk(model, yukleyici):
     tahmin, gercek = tahmin_et(model, yukleyici)
     return (tahmin == gercek).float().mean().item()
 
-# %% 9.7 Bölüm 8'in verisinde CNN
+# %% 9.8 Bölüm 8'in verisinde CNN
 egitim_yukleyici = DataLoader(egitim_veri, batch_size=32, shuffle=True,
                               generator=torch.Generator().manual_seed(2))
 dogrulama_yukleyici = DataLoader(dogrulama_veri, batch_size=64)
@@ -270,13 +270,13 @@ for ad, kur in [("Tam bağlantılı ağ", lambda: nn.Sequential(nn.Flatten(), nn
     egit(m, egitim_yukleyici, donem=25)
     print(f"{ad:>17}: doğrulama doğruluğu {dogruluk(m, dogrulama_yukleyici):.3f}")
 
-# %% 9.7 Saklanan test kümesi
+# %% 9.8 Saklanan test kümesi
 test_yukleyici = DataLoader(test_veri, batch_size=64)
 print("Test öğrencileri:", sorted(test_ogr))
 cnn = modeller["CizimCNN"]
 print(f"CizimCNN test doğruluğu: {dogruluk(cnn, test_yukleyici):.3f}")
 
-# %% 9.8 Quick, Draw! verisinden bir alt küme
+# %% 9.9 Quick, Draw! verisinden bir alt küme
 QD_ADRES = "https://storage.googleapis.com/quickdraw_dataset/full/numpy_bitmap/"
 QD_KOK = Path("veri/quickdraw")
 QD_SINIFLAR = {"circle": "daire", "triangle": "ucgen", "square": "kare", "hexagon": "altigen",
@@ -304,7 +304,7 @@ Y_qd = torch.arange(len(QD_SINIFLAR)).repeat_interleave(3000)
 print("X:", tuple(X_qd.shape), X_qd.dtype, " Y:", tuple(Y_qd.shape), " sınıf:", len(QD_SINIFLAR))
 print("Zemin değeri:", X_qd[0, 0, 0, 0].item(), " mürekkep oranı:", round((X_qd > 0.5).float().mean().item(), 3))
 
-# %% 9.8 Örneklere bakmak
+# %% 9.9 Örneklere bakmak
 fig, eksen = plt.subplots(len(QD_SINIFLAR), 8, figsize=(6.4, 8.4))
 for s, ad in enumerate(QD_SINIFLAR.values()):
     for j in range(8):
@@ -315,7 +315,7 @@ fig.tight_layout()
 fig.savefig("sekil_9_2_quickdraw.png", dpi=150)
 plt.close(fig)
 
-# %% 9.8 Bölmek ve yükleyiciler
+# %% 9.9 Bölmek ve yükleyiciler
 sira = torch.randperm(len(Y_qd), generator=torch.Generator().manual_seed(9))
 e_i, d_i, t_i = sira[:20000], sira[20000:25000], sira[25000:]
 ORT_QD, SS_QD = X_qd[e_i].mean().item(), X_qd[e_i].std().item()
@@ -327,7 +327,7 @@ qd_test = DataLoader(TensorDataset(normal(X_qd[t_i]), Y_qd[t_i]), batch_size=256
 print("Eğitim/doğrulama/test:", len(e_i), len(d_i), len(t_i))
 print("Eğitimdeki sınıf sayıları:", torch.bincount(Y_qd[e_i]).tolist())
 
-# %% 9.8 Quick, Draw! ile eğitmek
+# %% 9.9 Quick, Draw! ile eğitmek
 torch.manual_seed(4)
 qd_model = CizimCNN(sinif_sayisi=len(QD_SINIFLAR))
 iyilestirici = torch.optim.Adam(qd_model.parameters(), lr=1e-3)
@@ -336,7 +336,7 @@ for donem in range(1, 9):
     if donem % 2 == 0:
         print(f"Dönem {donem}: doğrulama doğruluğu {dogruluk(qd_model, qd_dogrulama):.3f}")
 
-# %% 9.9 Hangi şekiller karışıyor?
+# %% 9.10 Hangi şekiller karışıyor?
 tahmin, gercek = tahmin_et(qd_model, qd_dogrulama)
 ad = list(QD_SINIFLAR.values())
 karisiklik = torch.zeros(len(ad), len(ad), dtype=torch.long)
@@ -359,7 +359,7 @@ fig.tight_layout()
 fig.savefig("sekil_9_3_karisiklik.png", dpi=150)
 plt.close(fig)
 
-# %% 9.10 Öznitelik haritalarına bakmak
+# %% 9.11 Öznitelik haritalarına bakmak
 X_d, Y_d = qd_dogrulama.dataset.tensors
 sira_no = (Y_d == ad.index("yildiz")).nonzero()[0].item()   # doğrulamadaki ilk yıldız
 ornek = X_d[sira_no].unsqueeze(0)                              # [1, 1, 28, 28]
@@ -381,6 +381,6 @@ fig.tight_layout()
 fig.savefig("sekil_9_4_haritalar.png", dpi=150)
 plt.close(fig)
 
-# %% 9.11 Test kümesi
+# %% 9.12 Test kümesi
 print(f"Quick, Draw! test doğruluğu ({len(t_i)} çizim): {dogruluk(qd_model, qd_test):.3f}")
 torch.save(qd_model.state_dict(), "veri/cizimcnn_quickdraw.pt")

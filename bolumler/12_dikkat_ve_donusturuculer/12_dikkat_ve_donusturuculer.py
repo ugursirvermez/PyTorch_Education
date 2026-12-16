@@ -2,12 +2,12 @@
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 15 Aralık 2026'da üretildi.
 # Not: Kod kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
-# Not: 12.0 hücresi kitapta gösterilmez; Bölüm 11'in geri bildirim üretecini ve veri hattını,
+# Not: 12.1 hücresi kitapta gösterilmez; Bölüm 11'in geri bildirim üretecini ve veri hattını,
 #      Bölüm 9'un Quick, Draw! alt kümesini aynı tohumlarla yeniden kurar.
 # Not: Geri bildirim cümleleri kodla üretilmiştir (sentetik). Quick, Draw! verisi Google'ındır
-#      (CC BY 4.0) ve depoya konmaz; 12.0 hücresi indirir.
+#      (CC BY 4.0) ve depoya konmaz; 12.1 hücresi indirir.
 
-# %% 12.0 Bölüm 11 ve Bölüm 9'un veri hatları (kitapta gösterilmez)
+# %% 12.1 Bölüm 11 ve Bölüm 9'un veri hatları (kitapta gösterilmez)
 import io, re, urllib.parse, urllib.request
 from collections import Counter
 from pathlib import Path
@@ -193,7 +193,7 @@ class CizimCNN(nn.Module):
         x = self.havuz(self.oznitelik(x))
         return self.siniflandirici(x.flatten(1))
 
-# %% 12.1 Dikkat: ağırlıklı bir ortalama
+# %% 12.2 Dikkat: ağırlıklı bir ortalama
 torch.manual_seed(0)
 Q = torch.randn(1, 2, 4)                  # 2 sorgu (query)
 K = torch.randn(1, 5, 4)                  # 5 anahtar (key)
@@ -206,7 +206,7 @@ print("Satır toplamları:", agirlik[0].sum(-1).numpy().round(3))
 print("Çıktı:", tuple(cikti.shape), "| hazır işlevle aynı mı?",
       torch.allclose(cikti, F.scaled_dot_product_attention(Q, K, V), atol=1e-6))
 
-# %% 12.2 Öz-dikkat ve dolgu maskesi
+# %% 12.3 Öz-dikkat ve dolgu maskesi
 class OzDikkat(nn.Module):
     """Tek başlı öz-dikkat: sorgu, anahtar ve değer aynı diziden üretilir."""
     def __init__(self, boyut):
@@ -227,7 +227,7 @@ print("Girdi:", tuple(x[:4].shape), "| çıktı:", tuple(cikti.shape), "| ağır
 print("İlk cümlenin uzunluğu:", uzunluk[0].item(), "| ilk sözcüğün ağırlıkları:",
       agirlik[0, 0].detach().numpy().round(2))
 
-# %% 12.3 Sıra bilgisi nerede?
+# %% 12.4 Sıra bilgisi nerede?
 karis = torch.randperm(5, generator=torch.Generator().manual_seed(1))
 h = gomme(x[:1, :5])                                    # ilk cümlenin ilk 5 parçası
 tam = torch.ones(1, 5, dtype=torch.bool)
@@ -243,7 +243,7 @@ c1, _ = oz(konumlu(h), tam)
 c2, _ = oz(konumlu(h[:, karis]), tam)
 print("Konum eklenince ortalamalar aynı mı?", torch.allclose(c1.mean(1), c2.mean(1), atol=1e-6))
 
-# %% 12.4 Çok başlı dikkat
+# %% 12.5 Çok başlı dikkat
 torch.manual_seed(0)
 cok_basli = nn.MultiheadAttention(embed_dim=8, num_heads=2, batch_first=True)
 h = gomme(x[:4])
@@ -254,7 +254,7 @@ print("Parametre:", sum(p.numel() for p in cok_basli.parameters()),
       "| her başın boyutu:", 8 // 2)
 print("İlk cümle, iki başın ilk sözcük ağırlıkları:\n", agirlik[0, :, 0].detach().numpy().round(2))
 
-# %% 12.5 Dönüştürücü kodlayıcı ile duygu
+# %% 12.6 Dönüştürücü kodlayıcı ile duygu
 class DuyguDonusturucu(nn.Module):
     """Gömme + konum + dönüştürücü kodlayıcı; gerçek parçaların ortalamasından duygu kestirir."""
     def __init__(self, sozluk_boyu, boyut=32, bas=4, katman=2, konum_kullan=True):
@@ -275,7 +275,7 @@ class DuyguDonusturucu(nn.Module):
         ozet = (h * gercek[..., None]).sum(1) / gercek.sum(1, keepdim=True)
         return self.cikis(ozet).squeeze(1)
 
-# %% 12.5 Konumlu ve konumsuz dönüştürücüyü eğitmek
+# %% 12.6 Konumlu ve konumsuz dönüştürücüyü eğitmek
 modeller = {}
 for ad, konum_kullan in [("Konumsuz", False), ("Konumlu", True)]:
     torch.manual_seed(2)
@@ -286,7 +286,7 @@ for ad, m in modeller.items():
     print(f"{ad:<16} doğruluk {(tahminler(m, dogr_yuk) == dogr_y).float().mean():.3f}"
           f" | parametre {sum(p.numel() for p in m.parameters())}")
 
-# %% 12.5 Cümle türüne göre doğruluk
+# %% 12.6 Cümle türüne göre doğruluk
 sonuc = {ad: ture_gore(m) for ad, m in modeller.items()}
 print(f"{'':16}" + "".join(f"{t:>13}" for t in TURLER))
 for ad, d in sonuc.items():
@@ -301,7 +301,7 @@ fig.tight_layout()
 fig.savefig("sekil_12_1_cumle_turleri.png", dpi=150)
 plt.close(fig)
 
-# %% 12.6 Dikkat ağırlıklarına bakmak
+# %% 12.7 Dikkat ağırlıklarına bakmak
 def ilk_katman_dikkati(model, metin):
     """Kodlayıcının ilk katmanında, başların ortalaması alınmış dikkat ağırlıkları."""
     x = kodla(metin)[None]
@@ -320,7 +320,7 @@ print("'ama' sözcüğünün dikkati:", agirlik[parcalar.index("ama")].numpy().r
 model_p = torch.sigmoid(donusturucu(kodla("Anlatım açıktı ama sınav çok karışıktı.")[None], None))
 print(f"Olumlu olasılığı: {model_p.item():.2f}")
 
-# %% 12.6 Dikkat haritası
+# %% 12.7 Dikkat haritası
 fig, ax = plt.subplots(figsize=(4.2, 3.6))
 ax.imshow(agirlik, cmap="Blues")
 ax.set_xticks(range(len(parcalar)), parcalar, rotation=60, fontsize=8)
@@ -330,7 +330,7 @@ fig.tight_layout()
 fig.savefig("sekil_12_2_dikkat.png", dpi=150)
 plt.close(fig)
 
-# %% 12.7 Görüntüyü yamalara bölmek
+# %% 12.8 Görüntüyü yamalara bölmek
 x = next(iter(qd_dogrulama))[0][:8]                    # 8 çizim, (8, 1, 28, 28)
 yamalar = F.unfold(x, kernel_size=7, stride=7)        # (8, 49, 16): 16 yama, her biri 7×7
 print("Çizim:", tuple(x.shape), "→ yamalar:", tuple(yamalar.transpose(1, 2).shape))
@@ -341,7 +341,7 @@ dogrusal = yamalar.transpose(1, 2) @ yama_gomme.weight.view(64, -1).T + yama_gom
 print("Gömülü yamalar:", tuple(gomulu.shape))
 print("Evrişim = yamala + doğrusal katman:", torch.allclose(gomulu, dogrusal, atol=1e-5))
 
-# %% 12.8 CizimViT
+# %% 12.9 CizimViT
 class CizimViT(nn.Module):
     def __init__(self, sinif_sayisi, boyut=64, bas=4, katman=4, yama=7):
         super().__init__()
@@ -364,13 +364,13 @@ class CizimViT(nn.Module):
         h = self.kodlayici(self.gomme(x))
         return self.cikis(self.norm(h[:, 0]))                         # yalnızca CLS jetonu
 
-# %% 12.8 Parametre sayıları
+# %% 12.9 Parametre sayıları
 vit = CizimViT(sinif_sayisi=len(QD_SINIFLAR))
 cnn = CizimCNN(sinif_sayisi=len(QD_SINIFLAR))
 for ad, m in [("CizimViT", vit), ("CizimCNN (Bölüm 9)", cnn)]:
     print(f"{ad:>18}: {sum(p.numel() for p in m.parameters())} parametre")
 
-# %% 12.8 CizimViT'i eğitmek
+# %% 12.9 CizimViT'i eğitmek
 def egit_sinif(model, yuk, iyilestirici):
     model.train()
     for X, Y in yuk:
@@ -391,7 +391,7 @@ for donem in range(1, 9):
     if donem % 2 == 0:
         print(f"Dönem {donem}: doğrulama doğruluğu {dogruluk(vit, qd_dogrulama):.3f}")
 
-# %% 12.9 CLS jetonu çizimin neresine bakıyor?
+# %% 12.10 CLS jetonu çizimin neresine bakıyor?
 def cls_dikkati(model, x):
     """Son katmanda CLS jetonunun 16 yamaya verdiği dikkat, başların ortalaması."""
     model.eval()
@@ -411,7 +411,7 @@ print("Her haritanın toplamı:", harita.sum((1, 2)).numpy().round(2))
 print("En çok bakılan yama (satır, sütun):",
       [divmod(int(h.argmax()), 4) for h in harita])
 
-# %% 12.9 Dikkat haritaları şekli
+# %% 12.10 Dikkat haritaları şekli
 fig, eksen = plt.subplots(2, 5, figsize=(8.0, 3.4))
 adlar = list(QD_SINIFLAR.values())
 for j, i in enumerate(ornek):
@@ -426,7 +426,7 @@ fig.tight_layout()
 fig.savefig("sekil_12_3_cls_dikkati.png", dpi=150)
 plt.close(fig)
 
-# %% 12.10 Saklanan test kümeleri
+# %% 12.11 Saklanan test kümeleri
 test_y = torch.cat([y for _, _, y in test_yuk])
 for ad in ["Konumlu", "LSTM (Bölüm 11)"]:
     dogru = (tahminler(modeller[ad], test_yuk) == test_y).float().mean().item()

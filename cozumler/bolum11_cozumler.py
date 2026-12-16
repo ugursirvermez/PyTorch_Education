@@ -85,7 +85,7 @@ def geri_bildirim_uret(n=1500, tohum=5, gurultu=0.03, ascii_orani=0.1):
 
 
 def etkinlik_uret(n=3000, hafta=20, tohum=11):
-    """OULAD'ın yapısına benzeyen haftalık etkinlik dizileri (Bölüm 11.0)."""
+    """OULAD'ın yapısına benzeyen haftalık etkinlik dizileri (Bölüm 11.1)."""
     g = torch.Generator().manual_seed(tohum)
     r = lambda *b: torch.randn(*b, generator=g)
     ilgi = r(n)
@@ -153,11 +153,11 @@ class MetinHatti:
         return [(self.kodla(self.cumleler[i]), self.etiketler[i].item()) for i in indeksler]
 
     def egitim_yukleyici(self, kitaptaki_gibi=False):
-        """Tohumlu eğitim yükleyicisi. kitaptaki_gibi=True, 11.3'teki gibi bir yığını önceden çeker."""
+        """Tohumlu eğitim yükleyicisi. kitaptaki_gibi=True, 11.4'teki gibi bir yığını önceden çeker."""
         yuk = DataLoader(self.kume(EGITIM_I), batch_size=32, shuffle=True,
                          collate_fn=self.yigin_yap, generator=torch.Generator().manual_seed(1))
         if kitaptaki_gibi:
-            next(iter(yuk))            # 11.3'teki hücre bir yığını gösterip karıştırıcıyı ilerletir
+            next(iter(yuk))            # 11.4'teki hücre bir yığını gösterip karıştırıcıyı ilerletir
         return yuk
 
     def dogruluk(self, model):
@@ -222,7 +222,7 @@ def parametre(model):
 
 
 def kitaptaki_sirayla(hat):
-    """11.3-11.6'daki sıra: aynı yükleyiciyle önce torba, sonra LSTM eğitilir."""
+    """11.4-11.7'deki sıra: aynı yükleyiciyle önce torba, sonra LSTM eğitilir."""
     yuk = hat.egitim_yukleyici(kitaptaki_gibi=True)
     torch.manual_seed(2); torba = TorbaModeli(len(hat.sozluk)); egit(torba, yuk)
     torch.manual_seed(2); lstm = DuyguLSTM(len(hat.sozluk)); egit(lstm, yuk)
@@ -431,7 +431,7 @@ def ozet(idx, hafta, son_iki=False):
 
 
 def ozet_modeli(hafta, son_iki=False):
-    """Özet sütunlarıyla lojistik regresyon (Bölüm 7, 11.10)."""
+    """Özet sütunlarıyla lojistik regresyon (Bölüm 7, 11.11)."""
     torch.manual_seed(6)
     m = nn.Linear(3 if son_iki else 2, 1); opt = torch.optim.Adam(m.parameters(), lr=0.05)
     aktif = d_egitim[aktif_maske(d_egitim)[:, hafta - 1] == 1]

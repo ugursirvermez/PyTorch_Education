@@ -2,11 +2,11 @@
 # PyTorch ile Derin Öğrenme (Uğur Sırvermez) — kod MIT lisanslıdır.
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 14 Aralık 2026'da üretildi.
 # Not: Kod kitaptaki kod bloklarıyla aynıdır; yalnızca şekiller dosyaya kaydedilir.
-# Not: 11.0 hücresi kitapta gösterilmez; iki veri üretecini içerir.
+# Not: 11.1 hücresi kitapta gösterilmez; iki veri üretecini içerir.
 # Not: Geri bildirim cümleleri ve haftalık etkinlik dizileri kodla üretilmiştir (sentetik);
 #      gerçek öğrencilere ait değildir.
 
-# %% 11.0 Kodla üretilen iki veri seti (kitapta gösterilmez)
+# %% 11.1 Kodla üretilen iki veri seti (kitapta gösterilmez)
 import re
 from collections import Counter
 import torch
@@ -97,7 +97,7 @@ GERI_BILDIRIM = geri_bildirim_uret()
 TIK, TESLIM, BIRAKIR, BIRAKMA_HAFTASI = etkinlik_uret()
 print("Geri bildirim:", len(GERI_BILDIRIM), "| etkinlik dizisi:", tuple(TIK.shape))
 
-# %% 11.1 Geri bildirim cümlelerine bakmak
+# %% 11.2 Geri bildirim cümlelerine bakmak
 cumleler = [c for c, _, _ in GERI_BILDIRIM]
 etiketler = torch.tensor([e for _, e, _ in GERI_BILDIRIM])
 turler = [t for _, _, t in GERI_BILDIRIM]
@@ -106,13 +106,13 @@ print("Türler:", dict(Counter(turler)))
 for i in [0, 1, 2, 3, 7, 12]:
     print(f"{'olumlu ' if etiketler[i] else 'olumsuz'} | {turler[i]:<11} | {cumleler[i]}")
 
-# %% 11.1 Eğitim, doğrulama ve test kümeleri
+# %% 11.2 Eğitim, doğrulama ve test kümeleri
 g = torch.Generator().manual_seed(0)
 sira = torch.randperm(len(cumleler), generator=g).tolist()
 egitim_i, dogr_i, test_i = sira[:1000], sira[1000:1250], sira[1250:]
 print("Kümeler:", len(egitim_i), len(dogr_i), len(test_i))
 
-# %% 11.2 Türkçe küçük harf ve parçalama
+# %% 11.3 Türkçe küçük harf ve parçalama
 print("Python lower():", "IŞIK İÇİN".lower(), "| uzunluk:", len("İ".lower()))
 
 def turkce_kucuk(metin):
@@ -126,7 +126,7 @@ def parcala(metin):
 print("turkce_kucuk():  ", turkce_kucuk("IŞIK İÇİN"))
 print(parcala(cumleler[3]))
 
-# %% 11.2 Sözlük kurmak
+# %% 11.3 Sözlük kurmak
 sayac = Counter(p for i in egitim_i for p in parcala(cumleler[i]))
 SOZLUK = ["<dolgu>", "<bilinmeyen>"] + sorted(s for s, n in sayac.items() if n >= 2)
 SIRA = {s: i for i, s in enumerate(SOZLUK)}
@@ -141,7 +141,7 @@ def kodla(metin):
 print(cumleler[3], "->", kodla(cumleler[3]).tolist())
 print(kodla("Ders çok heyecan vericiydi.").tolist())
 
-# %% 11.3 Dolgu ve yığın
+# %% 11.4 Dolgu ve yığın
 def yigin_yap(ornekler):
     """(tensör, etiket) çiftlerini dolgulu bir yığına ve uzunluklara çevirir."""
     diziler, ets = zip(*ornekler)
@@ -159,13 +159,13 @@ x, uzunluk, y = next(iter(egitim_yuk))
 print("x:", tuple(x.shape), "| uzunluklar:", uzunluk[:6].tolist(), "| y:", y[:6].tolist())
 print(x[:3])
 
-# %% 11.4 Gömme katmanı
+# %% 11.5 Gömme katmanı
 torch.manual_seed(0)
 gomme = nn.Embedding(len(SOZLUK), 4, padding_idx=0)
 print(gomme(x[:2]).shape)
 print(gomme.weight[0], gomme.weight[2])
 
-# %% 11.4 Sözcük torbası modeli
+# %% 11.5 Sözcük torbası modeli
 class TorbaModeli(nn.Module):
     """Sözcük gömmelerinin ortalamasından duygu kestirir; sözcük sırasını görmez."""
     def __init__(self, sozluk_boyu, gomme_boyu=32):
@@ -195,7 +195,7 @@ egit(torba, egitim_yuk)
 dogr_y = etiketler[dogr_i]
 print(f"Torba modeli, doğrulama doğruluğu: {(tahminler(torba, dogr_yuk) == dogr_y).float().mean():.3f}")
 
-# %% 11.5 Tekrarlayan ağın içine bakmak
+# %% 11.6 Tekrarlayan ağın içine bakmak
 torch.manual_seed(0)
 rnn = nn.RNN(input_size=4, hidden_size=3, batch_first=True)
 girdi = torch.randn(1, 5, 4)                    # 1 cümle, 5 adım, 4 boyutlu gömme
@@ -209,7 +209,7 @@ for t in range(5):                                # aynı hesap, adım adım
 print("elle:", h.detach().numpy().round(4))
 print("nn.RNN:", h_son[0, 0].detach().numpy().round(4))
 
-# %% 11.6 LSTM sınıflandırıcı
+# %% 11.7 LSTM sınıflandırıcı
 class DuyguLSTM(nn.Module):
     """Sözcükleri sırayla okuyan LSTM; son gizli durumdan duygu kestirir."""
     def __init__(self, sozluk_boyu, gomme_boyu=32, gizli_boyu=64):
@@ -230,7 +230,7 @@ print(f"LSTM, doğrulama doğruluğu: {(tahminler(lstm, dogr_yuk) == dogr_y).flo
 print("Parametre sayısı: torba", sum(p.numel() for p in torba.parameters()),
       "| LSTM", sum(p.numel() for p in lstm.parameters()))
 
-# %% 11.7 Hatalar nerede
+# %% 11.8 Hatalar nerede
 dogr_tur = [turler[i] for i in dogr_i]
 TURLER = ["basit", "olumsuzlama", "ve", "ama"]
 sonuc = {}
@@ -250,7 +250,7 @@ fig.tight_layout()
 fig.savefig("sekil_11_1_cumle_turleri.png", dpi=150)
 plt.close(fig)
 
-# %% 11.7 Kendi cümlelerimizle denemek
+# %% 11.8 Kendi cümlelerimizle denemek
 DENEME = ["Örnekler çok faydalıydı.", "Ödevler hiç zor değildi.",
           "Anlatım açıktı ama sınav çok karışıktı.", "Sınav çok karışıktı ama anlatım açıktı.",
           "Laboratuvar dersleri harikaydı."]
@@ -262,7 +262,7 @@ for ad, model in [("Torba", torba), ("LSTM", lstm)]:
         p = torch.sigmoid(model(paket[0], paket[1]))
     print(ad, [round(v, 2) for v in p.tolist()])
 
-# %% 11.8 Haftalık etkinlik dizileri
+# %% 11.9 Haftalık etkinlik dizileri
 print("Öğrenci:", TIK.shape[0], "| hafta:", TIK.shape[1], "| bırakan oranı:", round(BIRAKIR.mean().item(), 3))
 print("Bir öğrencinin ilk 8 haftası, tık:", TIK[0, :8].int().tolist(), "teslim:", TESLIM[0, :8].int().tolist())
 ODEV = (torch.arange(20) % 4 == 3).float()
@@ -283,7 +283,7 @@ fig.tight_layout()
 fig.savefig("sekil_11_2_etkinlik.png", dpi=150)
 plt.close(fig)
 
-# %% 11.9 Her hafta tahmin eden LSTM
+# %% 11.10 Her hafta tahmin eden LSTM
 class ErkenUyariLSTM(nn.Module):
     """Her haftanın sonunda o haftaya kadar okuduklarından bırakma riskini kestirir."""
     def __init__(self, girdi_boyu=3, gizli_boyu=32):
@@ -300,7 +300,7 @@ def aktif_maske(idx):
 
 print("Maske, bırakan bir öğrenci:", aktif_maske(BIRAKIR.nonzero()[0])[0].int().tolist())
 
-# %% 11.9 Maskeli kayıpla eğitmek
+# %% 11.10 Maskeli kayıpla eğitmek
 torch.manual_seed(4)
 uyari = ErkenUyariLSTM()
 iyilestirici = torch.optim.Adam(uyari.parameters(), lr=3e-3)
@@ -320,7 +320,7 @@ with torch.no_grad():
     kayip = (kayip_fn(logit, BIRAKIR[d_dogr, None].expand_as(logit)) * maske).sum() / maske.sum()
 print(f"Doğrulama kümesinde maskeli kayıp: {kayip.item():.3f}")
 
-# %% 11.10 Erken uyarı: hafta hafta F1
+# %% 11.11 Erken uyarı: hafta hafta F1
 def f1(gercek, tahmin):
     dp = ((tahmin == 1) & (gercek == 1)).sum().item()
     return 2 * dp / max((tahmin == 1).sum().item() + (gercek == 1).sum().item(), 1)
@@ -340,7 +340,7 @@ def ozet_modeli(hafta):
         opt.zero_grad(); kayip.backward(); opt.step()
     return m
 
-# %% 11.10 İki yöntemi karşılaştırmak
+# %% 11.11 İki yöntemi karşılaştırmak
 HAFTALAR = list(range(2, 17, 2))
 uyari.eval()
 with torch.no_grad():
@@ -366,7 +366,7 @@ fig.tight_layout()
 fig.savefig("sekil_11_3_erken_uyari.png", dpi=150)
 plt.close(fig)
 
-# %% 11.11 Test kümeleri
+# %% 11.12 Test kümeleri
 test_yuk = DataLoader(kume(test_i), batch_size=250, collate_fn=yigin_yap)
 print(f"Duygu, LSTM, test doğruluğu: {(tahminler(lstm, test_yuk) == etiketler[test_i]).float().mean():.3f}")
 with torch.no_grad():

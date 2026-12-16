@@ -174,7 +174,7 @@ if CIZIM_VAR:
     yigin = torch.stack([x for x, _ in CizimVeriSeti(KOK, egitim_ogr, TensoreCevir())])
     ORT, SS = yigin.mean().item(), yigin.std().item()
 if QD_VAR:
-    # Quick, Draw! normalleştirmesi (Bölüm 9.8'deki bölme, tohum 9)
+    # Quick, Draw! normalleştirmesi (Bölüm 9.9'daki bölme, tohum 9)
     X_qd = torch.from_numpy(np.concatenate([np.load(QD_KOK / f"{s}_3000.npy")
                                             for s in QD_SINIFLAR])).float().div(255).unsqueeze(1)
     Y_qd = torch.arange(len(QD_SINIFLAR)).repeat_interleave(3000)
@@ -182,7 +182,7 @@ if QD_VAR:
     e_i, d_i = qsira[:20000], qsira[20000:25000]
     ORT_QD, SS_QD = X_qd[e_i].mean().item(), X_qd[e_i].std().item()
 if HEPSI_VAR:
-    # Hazır model ve 10.2'deki dönüşümler
+    # Hazır model ve 10.3'teki dönüşümler
     durum = torch.load(HAZIR_YOL, weights_only=True)
     hazir = CizimCNN(sinif_sayisi=10)
     hazir.load_state_dict(durum)
@@ -192,7 +192,7 @@ if HEPSI_VAR:
     a_dogrulama_yuk = DataLoader(a_dogrulama, batch_size=64)
 
 def aktarim_modeli(dondur):
-    """10.4'teki işlev. dondur: True (bütün gövde), "ilk_blok" (Alıştırma 2) ya da False."""
+    """10.5'teki işlev. dondur: True (bütün gövde), "ilk_blok" (Alıştırma 2) ya da False."""
     model = CizimCNN(sinif_sayisi=10)
     model.load_state_dict(durum)
     if dondur is True:
@@ -205,7 +205,7 @@ def aktarim_modeli(dondur):
     return model
 
 def kur(yontem, govde_lr=1e-4):
-    """10.6'daki kur; 'ilk_blok' yöntemi ve gövde öğrenme hızı Alıştırma 2 ve 3 için eklendi."""
+    """10.7'deki kur; 'ilk_blok' yöntemi ve gövde öğrenme hızı Alıştırma 2 ve 3 için eklendi."""
     if yontem == "sifirdan":
         model = CizimCNN(sinif_sayisi=len(SINIFLAR))
         return model, torch.optim.Adam(model.parameters(), lr=1e-3)
@@ -218,7 +218,7 @@ def kur(yontem, govde_lr=1e-4):
                                     {"params": model.siniflandirici.parameters(), "lr": 1e-3}])
 
 def deney(yontem, ogrenci_sayisi, tekrar, govde_lr=1e-4):
-    """Rastgele seçilen öğrencilerle eğitir; doğrulama doğruluğunu döndürür (10.6)."""
+    """Rastgele seçilen öğrencilerle eğitir; doğrulama doğruluğunu döndürür (10.7)."""
     sec = torch.randperm(8, generator=torch.Generator().manual_seed(10 + tekrar))[:ogrenci_sayisi]
     veri = CizimVeriSeti(KOK, [egitim_ogr[i] for i in sec.tolist()], a_egitim_donusum)
     yuk = DataLoader(veri, batch_size=32, shuffle=True, generator=torch.Generator().manual_seed(2))
@@ -240,7 +240,7 @@ if HEPSI_VAR:
     sure()
 
 # %% Alıştırma 2: Yalnızca ilk evrişim bloğunu dondurmak
-# Yeni yöntem 10.6'daki deney işleviyle, aynı tohumlarla koşulur. Süre sınırı için 3 tekrar
+# Yeni yöntem 10.7'deki deney işleviyle, aynı tohumlarla koşulur. Süre sınırı için 3 tekrar
 # yapılır ve bölümdeki üç yöntem yeniden koşulmaz; onların bölümdeki (5 tekrarlı) ortalamaları
 # başvuru olarak yazılır. İnce ayar, 1 ve 8 öğrencide aynı 3 tekrarla yeniden koşulur
 # (Alıştırma 3 bu koşuları da kullanır).
@@ -314,7 +314,7 @@ if HEPSI_VAR:
     sure()
 
 # %% Alıştırma 5: Ters yönde aktarım
-# Bölüm 9.7'deki gibi CizimCNN Bölüm 8 verisiyle (64x64, artırmalı, 25 dönem) sıfırdan eğitilir.
+# Bölüm 9.8'deki gibi CizimCNN Bölüm 8 verisiyle (64x64, artırmalı, 25 dönem) sıfırdan eğitilir.
 # Sonra Quick, Draw!'ın 10 sınıfına aktarılır. Ön işleme hazır modelinkine uyar: Quick, Draw!
 # çizimleri 64x64'e büyütülür ve Bölüm 8'in istatistikleriyle normalleştirilir. Süre sınırı
 # için Quick, Draw! eğitiminde sınıf başına 100 çizim (1.000 çizim) ve 150 adım kullanılır;
@@ -323,7 +323,7 @@ print("\n=== Alıştırma 5: Sanal öğrencilerden Quick, Draw!'a aktarım ===")
 if CIZIM_VAR and QD_VAR:
     egitim_veri = CizimVeriSeti(KOK, egitim_ogr, Birlestir([RastgeleAfin(15, 4), TensoreCevir(),
                                                             Normallestir(ORT, SS)]))
-    # Bölüm 9.7'de CizimCNN, tam bağlantılı ağın 25 dönem kullandığı yükleyiciyle eğitildi; yani
+    # Bölüm 9.8'de CizimCNN, tam bağlantılı ağın 25 dönem kullandığı yükleyiciyle eğitildi; yani
     # karıştırma üreteci 25 dönem ilerlemişti. Aynı sırayı elde etmek için üreteç, aynı boyda
     # (320) hafif bir veri setiyle 25 dönem ilerletilir; görüntü yüklenmez, model eğitilmez.
     uretec = torch.Generator().manual_seed(2)
@@ -338,7 +338,7 @@ if CIZIM_VAR and QD_VAR:
     b8_durum = {k: v.clone() for k, v in b8_model.state_dict().items()}
     dogr8 = CizimVeriSeti(KOK, dogrulama_ogr, Birlestir([TensoreCevir(), Normallestir(ORT, SS)]))
     print(f"Bölüm 8 verisiyle eğitilen kaynak model, doğrulama doğruluğu: "
-          f"{dogruluk(b8_model, DataLoader(dogr8, batch_size=64)):.3f} (bölüm 9.7: 0.738)")
+          f"{dogruluk(b8_model, DataLoader(dogr8, batch_size=64)):.3f} (bölüm 9.8: 0.738)")
 
     def qd64(idx):
         return (F.interpolate(X_qd[idx], size=64, mode="bilinear", align_corners=False) - ORT) / SS
@@ -365,7 +365,7 @@ if CIZIM_VAR and QD_VAR:
         egit(model, qd_e, donem=adim // len(qd_e), iyilestirici=iyilestirici)
         ad_tr = {"sifirdan": "Sıfırdan", "ozc": "Öznitelik çıkarıcı", "ince": "İnce ayar"}[ad]
         print(f"{ad_tr:<19}: Quick, Draw! doğrulama doğruluğu {dogruluk(model, qd_d):.3f}")
-    print("Karşılaştırma: Quick, Draw! ile 20.000 çizimde eğitilen model 0.842 (bölüm 9.8).")
+    print("Karşılaştırma: Quick, Draw! ile 20.000 çizimde eğitilen model 0.842 (bölüm 9.9).")
     print("Yorum: Dört basit şekilden öğrenilen gövde, on sınıflı gerçek çizimlere iyi taşınmıyor;")
     print("bu kısa eğitimde aktarım sıfırdan eğitimi geçemedi. Kaynak veri hem dar hem küçük.")
     sure()

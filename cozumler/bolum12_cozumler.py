@@ -168,7 +168,7 @@ class SinusKonum(nn.Module):
 
 
 class DuyguDonusturucu(nn.Module):
-    """12.5'teki model; konum türü ("yok", "ogrenilen", "sinus") ve özet ("ortalama", "ilk") seçilebilir.
+    """12.6'daki model; konum türü ("yok", "ogrenilen", "sinus") ve özet ("ortalama", "ilk") seçilebilir.
     konum="ogrenilen", ozet="ortalama" bölümdeki modelin aynısıdır."""
     def __init__(self, sozluk_boyu, boyut=32, bas=4, katman=2, konum="ogrenilen", ozet="ortalama"):
         super().__init__()
@@ -344,7 +344,7 @@ else:
     qd_dogrulama = DataLoader(TensorDataset(X_dogr, Y_qd[alt_d]), batch_size=256)
 
     class CizimViT(nn.Module):
-        """12.8'deki model."""
+        """12.9'daki model."""
         def __init__(self, sinif_sayisi, boyut=64, bas=4, katman=4, yama=7):
             super().__init__()
             self.yama_gomme = nn.Conv2d(1, boyut, kernel_size=yama, stride=yama)
@@ -426,7 +426,7 @@ else:
 
 # %% Alıştırma 5: Veri artırma ve CNN ile karşılaştırma
 # Süre sınırı için küçültüldü: 20 dönem yerine 6 dönem, 4.000 çizimlik aynı alt küme.
-# CNN Bölüm 9'daki gibi Adam ile, ViT 12.8'deki gibi AdamW ile eğitiliyor.
+# CNN Bölüm 9'daki gibi Adam ile, ViT 12.9'daki gibi AdamW ile eğitiliyor.
 if qd_var:
     print("=" * 70)
     print("Alıştırma 5: Veri artırma (6 dönem, 4.000 çizim)")

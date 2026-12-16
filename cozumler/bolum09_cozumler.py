@@ -6,7 +6,7 @@
 #      çizimleri, Quick, Draw! alt kümesi ve kaydedilmiş cizimcnn_quickdraw.pt). Quick, Draw!
 #      verisi Google'ındır (CC BY 4.0). Veri yoksa ilgili alıştırma atlanır; hiçbir şey indirilmez.
 # Not: Süre sınırı için Alıştırma 3, 4 ve 5'teki Quick, Draw! eğitimleri 8 yerine 4 dönem
-#      sürer. Karşılaştırmalar hep aynı 4 dönemlik temel modelle yapılır (bölüm 9.8'de
+#      sürer. Karşılaştırmalar hep aynı 4 dönemlik temel modelle yapılır (bölüm 9.9'da
 #      4. dönemin doğrulama doğruluğu 0,784 idi).
 
 import csv
@@ -163,7 +163,7 @@ if QD_VAR:
         return e, d
 
     def qd_egit(havuz_turu="max", yukleyici=None, sinif_sayisi=10):
-        """9.8'deki eğitim: tohum 4, Adam, QD_DONEM dönem."""
+        """9.9'daki eğitim: tohum 4, Adam, QD_DONEM dönem."""
         torch.manual_seed(4)
         model = CizimCNN(sinif_sayisi=sinif_sayisi, havuz_turu=havuz_turu)
         egit(model, yukleyici, donem=QD_DONEM)
