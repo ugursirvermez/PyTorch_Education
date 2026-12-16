@@ -9,11 +9,11 @@ from torch import nn
 torch.manual_seed(42)
 
 def ogrenci_verisi_uret(n=200, tohum=42):
-    """Haftalık çalışma saati ve devam oranından final puanı üreten sentetik veri."""
+    """Çalışma saati ve devam oranından final puanı üreten sentetik veri."""
     uretec = torch.Generator().manual_seed(tohum)
-    calisma_saati = torch.rand(n, 1, generator=uretec) * 15          # haftada 0-15 saat
-    devam_orani = 0.4 + torch.rand(n, 1, generator=uretec) * 0.6      # yüzde 40-100 devam
-    gurultu = torch.randn(n, 1, generator=uretec) * 6                 # ölçülemeyen etkenler
+    calisma_saati = torch.rand(n, 1, generator=uretec) * 15        # haftada 0-15 saat
+    devam_orani = 0.4 + torch.rand(n, 1, generator=uretec) * 0.6    # yüzde 40-100
+    gurultu = torch.randn(n, 1, generator=uretec) * 6               # ölçülemeyen etkenler
     puan = 15 + 3 * calisma_saati + 35 * devam_orani + gurultu
     puan = puan.clamp(0, 100)
     X = torch.cat([calisma_saati, devam_orani], dim=1)
@@ -60,6 +60,24 @@ model = PuanTahminci()
 print(model)
 for ad, parametre in model.named_parameters():
     print(ad, parametre.shape)
+
+# Şekil 5.1: tek doğrusal katmanlı modelin şeması
+import matplotlib.pyplot as plt
+fig, eksen = plt.subplots(figsize=(7, 3.6))
+r = 0.15
+girdiler = {"saat": (0.25, 0.78), "devam": (0.25, 0.22)}
+cikti = (1.35, 0.5)
+for (x, y), w in zip(girdiler.values(), ["w₁", "w₂"]):
+    eksen.annotate("", xy=(cikti[0] - r, cikti[1]), xytext=(x + r, y),
+                   arrowprops=dict(arrowstyle="-|>", color="0.3", lw=1.5))
+    eksen.text((x + cikti[0]) / 2, (y + cikti[1]) / 2 + 0.08, w, fontsize=14, ha="center")
+for metin, (x, y) in list(girdiler.items()) + [("tahmini\npuan", cikti)]:
+    eksen.add_patch(plt.Circle((x, y), r, color="#d9e6f2", ec="0.2", lw=1.2))
+    eksen.text(x, y, metin, ha="center", va="center", fontsize=11)
+eksen.text(cikti[0], cikti[1] - r - 0.1, "+ b (sapma)", ha="center", fontsize=12)
+eksen.set_xlim(0, 1.6); eksen.set_ylim(0, 1); eksen.set_aspect("equal"); eksen.axis("off")
+eksen.set_title("Şekil 5.1 Tek doğrusal katmanlı model: ŷ = w₁·saat + w₂·devam + b")
+fig.savefig("sekil_5_1_model.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 5.4-5.5 Kayıp, iyileştirici ve eğitim döngüsü
 def egit(model, X_e, y_e, X_t, y_t, donem_sayisi=200, ogrenme_orani=0.1):
@@ -141,6 +159,7 @@ print(f"Gizli katmanlı: MAE {mae_derin:.2f}, {param(model_derin)} parametre")
 
 # %% 5.9 Kaydetmek ve yüklemek
 from pathlib import Path
+
 klasor = Path("modeller"); klasor.mkdir(exist_ok=True)
 torch.save({
     "model": model.state_dict(),

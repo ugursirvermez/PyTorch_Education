@@ -41,6 +41,7 @@ Ek C (ileri konulara bakış) ve Ek D (terimler sözlüğü) yalnızca metinden 
 | --- | --- |
 | `pytorch_egitim/` | Bölüm 13'te kurulan ortak Python paketi |
 | `tests/` | Paketin sınamaları (`pytest`) |
+| `cozumler/` | Bölüm sonu alıştırmalarının çözüm betikleri (bkz. `cozumler/README.md`) |
 | `bolumler/14_modeli_paylasmak/panel/` | Bölüm 14'teki öğretmen paneli (Gradio) |
 | `veri/`, `sekiller/` | İleride ortak betikler için ayrıldı; şu an boş |
 

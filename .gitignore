@@ -6,3 +6,4 @@ bolumler/*/veri/
 *.egg-info/
 .pytest_cache/
 bolumler/*/ciktilar/
+cozumler/ciktilar/
