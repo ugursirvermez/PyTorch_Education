@@ -85,8 +85,9 @@ klasörleri `.gitignore` ile dışarıda tutulur. Ayrıntılar için
 
 ## Önceki sürüm
 
-Deponun önceki içeriği `v1-arsiv` etiketiyle korunur. `main` dalı şimdilik o sürümü
-göstermektedir.
+Deponun önceki içeriği `v1-arsiv` etiketiyle ve `main` dalında korunur. Varsayılan dal
+16 Aralık 2026'dan beri kitabın yeni kodunu taşıyan `v2` dalıdır. Önceki sürümün Zenodo
+kaydı: https://doi.org/10.5281/zenodo.19015554
 
 ## Lisans
 
@@ -117,4 +118,4 @@ here. Code was run with Python 3.13 and PyTorch 2.15.0 on CPU.
 Install with `pip install -r requirements.txt` and `pip install -e .`, then open the
 notebooks in Jupyter and run `pytest` for the package tests. Code is MIT-licensed;
 explanatory text is CC BY-NC-SA 4.0. The earlier version of this repository is kept
-under the `v1-arsiv` tag.
+under the `v1-arsiv` tag and on the `main` branch; `v2` is the default branch.

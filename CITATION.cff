@@ -16,7 +16,8 @@ authors:
     given-names: Uğur
     affiliation: Bursa Uludağ Üniversitesi
     orcid: "https://orcid.org/0000-0001-7266-6408"
-version: "2.0.0-dev"
+version: "2.0.0-beta.1"
+date-released: "2026-12-16"
 repository-code: "https://github.com/ugursirvermez/pytorch_education"
 license:
   - MIT
