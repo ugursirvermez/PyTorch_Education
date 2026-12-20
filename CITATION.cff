@@ -9,19 +9,18 @@ abstract: >
   third- and fourth-year computer science students. Fifteen chapters and two
   appendices, each as a Jupyter notebook with an education-themed project, plus the
   pytorch_egitim package and its tests. Student data in the book is synthetic and
-  generated with fixed seeds.
+  generated with fixed seeds. Code is MIT-licensed; explanatory text in the
+  notebooks and Markdown files is CC BY-NC-SA 4.0 (see LICENSE-METIN.md).
 type: software
 authors:
   - family-names: Sirvermez
     given-names: Uğur
     affiliation: Bursa Uludağ Üniversitesi
     orcid: "https://orcid.org/0000-0001-7266-6408"
-version: "2.0.0"
-date-released: "2026-12-16"
+version: "2.0.1"
+date-released: "2026-12-20"
 repository-code: "https://github.com/ugursirvermez/pytorch_education"
-license:
-  - MIT
-  - CC-BY-NC-SA-4.0
+license: MIT
 keywords:
   - PyTorch
   - deep learning
