@@ -21,6 +21,7 @@ version: "2.0.1"
 date-released: "2026-12-20"
 repository-code: "https://github.com/ugursirvermez/pytorch_education"
 license: MIT
+doi: "10.5281/zenodo.25458872"
 keywords:
   - PyTorch
   - deep learning
@@ -29,6 +30,9 @@ keywords:
   - textbook
   - Turkish
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25458872"
+    description: "Bu sürümün (2.0.1) Zenodo kaydı / Zenodo record of this release (2.0.1)"
   - type: doi
     value: "10.5281/zenodo.19015554"
     description: "Önceki sürümün (v1) Zenodo kaydı / Zenodo record of the earlier version (v1)"
