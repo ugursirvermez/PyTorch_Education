@@ -3,7 +3,7 @@
 # Not: Çıktılar PyTorch 2.15.0 (CPU) ile 15 Aralık 2026'da üretildi.
 # Not: Kod kitaptaki kod bloklarıyla aynıdır.
 
-# %% A.1 Türev: bir fonksiyonun eğimi
+# %% A.1 Türev: bir işlevin eğimi
 import torch
 
 def f(x):
@@ -39,8 +39,8 @@ print(f"∂L/∂b autograd   : {b.grad.item():.3f}")
 w = torch.tensor(0.8, requires_grad=True)
 x, b = torch.tensor(2.0), torch.tensor(-1.0)
 
-z = w * x + b                  # iç fonksiyon
-p = torch.sigmoid(z)           # dış fonksiyon
+z = w * x + b                  # iç işlev
+p = torch.sigmoid(z)           # dış işlev
 p.backward()
 
 elle = (p * (1 - p) * x).item()  # dp/dw = σ(z)(1 − σ(z)) · x

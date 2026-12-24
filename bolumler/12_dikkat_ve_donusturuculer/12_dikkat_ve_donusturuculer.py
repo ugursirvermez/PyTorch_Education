@@ -413,7 +413,8 @@ print("En çok bakılan yama (satır, sütun):",
 
 # %% 12.10 Dikkat haritaları şekli
 fig, eksen = plt.subplots(2, 5, figsize=(8.0, 3.4))
-adlar = list(QD_SINIFLAR.values())
+adlar = ["daire", "üçgen", "kare", "altıgen", "sekizgen",      # QD_SINIFLAR sırasıyla,
+         "yıldız", "çizgi", "zikzak", "hilal", "şimşek"]       # Türkçe harflerle
 for j, i in enumerate(ornek):
     eksen[0, j].imshow(X_qd[d_i[i], 0], cmap="gray_r")
     eksen[0, j].set_title(adlar[Y_d[i]], fontsize=9)

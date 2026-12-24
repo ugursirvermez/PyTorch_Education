@@ -9,13 +9,13 @@ ogrenci = {"ad": "Ece", "sinif": 10, "puan": 85}   # sözlük: anahtar → değe
 
 puanlar.append(66)
 print("Puan sayısı:", len(puanlar), "| ilk iki:", puanlar[:2], "| son:", puanlar[-1])
-for i, p in enumerate(puanlar):
+for i, p in enumerate(puanlar, start=1):
     if p < 60:
         print(f"{i}. öğrencinin puanı {p}: destek önerilir")
 for anahtar, deger in ogrenci.items():
     print(f"{anahtar:>5}: {deger}")
 
-# %% B.2 Liste üreteçleri ve fonksiyonlar
+# %% B.2 Liste üreteçleri ve işlevler
 def harf_notu(puan, esikler=(50, 70, 85)):
     """Puanı örnek bir ölçeğe göre harfe çevirir (FF, CC, BB, AA)."""
     harfler = ["FF", "CC", "BB", "AA"]
