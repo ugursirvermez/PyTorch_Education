@@ -1,8 +1,8 @@
 # Alıştırma çözümleri
 
-Bu klasörde her bölümün "Alıştırmalar" kısmı için bir çözüm betiği vardır
+Bu klasörde her bölümün "Alıştırmalar" kısmı için bir çözüm betiği bulunur
 (`bolum01_cozumler.py` … `bolum15_cozumler.py`). "Kendini sına" sorularının kısa
-yanıtları kitabın sonundaki "Kendini sına yanıtları" bölümündedir.
+yanıtlarını ise kitabın sonundaki "Kendini sına yanıtları" bölümünde bulabilirsiniz.
 
 Betikleri deponun kök klasöründen çalıştırın:
 
@@ -11,12 +11,12 @@ python cozumler/bolum05_cozumler.py
 ```
 
 Betikler çizdikleri şekilleri ve yazdıkları dosyaları `cozumler/ciktilar/` altına
-koyar; bu klasör `.gitignore` ile depo dışında tutulur. Bölüm 9, 10 ve 12
+koyar, bu klasör de `.gitignore` ile depo dışında tutulur. Bölüm 9, 10 ve 12
 betikleri, ilgili bölüm defterlerinin `veri/` klasörüne indirdiği Quick, Draw!
 dosyalarını ve Bölüm 9 defterinin kaydettiği `cizimcnn_quickdraw.pt` modelini
-kullanır. Bu dosyalar yoksa betik ilgili alıştırmaları atladığını yazar; önce o
-bölümlerin defterlerini çalıştırın. Bütün betikler PyTorch 2.15
-ile CPU üzerinde denendi. En uzunu (Bölüm 15) birkaç dakika sürer.
+kullanır. Bu dosyalar yoksa betik ilgili alıştırmaları atladığını yazar, o yüzden
+önce o bölümlerin defterlerini çalıştırın. Bütün betikleri PyTorch 2.15 ile CPU
+üzerinde denedik. En uzun süren Bölüm 15'in betiğidir ve birkaç dakika sürer.
 
 ## Kapsam
 

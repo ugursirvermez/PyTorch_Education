@@ -1,17 +1,19 @@
 # PyTorch ile Derin Öğrenme — kitabın kodu (2. sürüm)
 
-Bu dal, *PyTorch ile Derin Öğrenme* kitabına eşlik eden kodu barındırır. Kitap, eğitim
-teknolojileri lisansüstü öğrencileri ile bilgisayar bölümlerinin 3. ve 4. sınıf
-öğrencileri için yazıldı. Her bölüm eğitim alanından özgün bir projeyle ilerler.
+Bu dal, *PyTorch ile Derin Öğrenme* kitabına eşlik eden kodu barındırır. Kitabı eğitim
+teknolojileri alanındaki lisansüstü öğrenciler ile bilgisayar bölümlerinin 3. ve 4. sınıf
+öğrencileri için yazdık ve her bölümü eğitim alanından alınmış özgün bir projenin
+çevresinde kurduk.
 
-Kitabın 15 bölümünün ve Ek A ile Ek B'nin kodu tamamdır. Kitap metni yayına
-hazırlanmaktadır.
+Kitabın 15 bölümünün ve Ek A ile Ek B'nin kodu tamamlandı, kitap metni ise yayına
+hazırlanıyor.
 
 ## İçindekiler
 
-Her bölümün `bolumler/` altında bir klasörü vardır. Klasörde bölüm defteri (`.ipynb`),
-defterle aynı kodu taşıyan Python dosyası (`.py`) ve bölümün şekilleri bulunur. Defterdeki
-hücre başlıkları kitaptaki alt başlık numaralarını taşır.
+Her bölüm `bolumler/` altında kendi klasöründe durur. Klasörde bölümün defterini
+(`.ipynb`), defterle aynı kodu taşıyan Python dosyasını (`.py`) ve bölümün şekillerini
+bulursunuz. Defterdeki hücre başlıkları kitaptaki alt başlık numaralarını taşıdığı için
+kitapla defter arasında kolayca gidip gelebilirsiniz.
 
 | Kısım | Bölüm | Klasör | Proje |
 | --- | --- | --- | --- |
@@ -47,7 +49,7 @@ Ek C (ileri konulara bakış) ve Ek D (terimler sözlüğü) yalnızca metinden 
 
 ## Kurulum
 
-Kod Python 3.13 ve PyTorch 2.15.0 ile yazıldı ve CPU üzerinde çalıştırıldı. GPU gerekmez.
+Kodu Python 3.13 ve PyTorch 2.15.0 ile yazıp CPU üzerinde çalıştırdık, bu yüzden GPU gerekmez.
 
 ```bash
 git clone https://github.com/ugursirvermez/pytorch_education.git
@@ -60,7 +62,7 @@ pip install -e .                 # pytorch_egitim paketini kurar
 ```
 
 GPU kullanmak isterseniz `torch` paketini pytorch.org'daki kurulum sayfasının verdiği
-komutla kurun. Ayrıntılar ve CUDA ile MPS notları kitabın 2. bölümündedir.
+komutla kurun. Ayrıntıları ve CUDA ile MPS üzerine notları kitabın 2. bölümünde bulabilirsiniz.
 
 ## Çalıştırma
 
@@ -69,24 +71,24 @@ jupyter lab                      # defterleri açmak için
 pytest                           # pytorch_egitim paketinin sınamaları
 ```
 
-Her defteri kendi klasöründen çalıştırın; defterler veri ve çıktı yollarını bölüm
-klasörüne göre kurar. Rastgelelik içeren her hücre sabit bir tohum kullanır. Aynı
-sürümlerle çalıştırdığınızda kitaptaki sayıları görmeniz beklenir. Farklı sürümlerde ya
-da GPU'da küçük sayısal farklar çıkabilir.
+Defterler veri ve çıktı yollarını bölüm klasörüne göre kurduğu için her defteri kendi
+klasöründen çalıştırın. Rastgelelik içeren her hücre sabit bir tohum kullandığından, aynı
+sürümlerle çalıştırdığınızda kitaptaki sayıları görmeniz beklenir. Farklı sürümlerde ya da
+GPU'da ise küçük sayısal farklar çıkabilir.
 
 ## Veri
 
-Kitapta gerçek öğrencilere ait hiçbir veri kullanılmadı. Öğrenci notları, okul terki
-kayıtları, ders geri bildirimleri ve etkinlik dizileri defterlerdeki kodla, sabit
-tohumla üretilir. Tek gerçek veri seti Google'ın Quick, Draw! çizimleridir (CC BY 4.0).
-Bölüm 9, 10, 12 ve 13'ün defterleri gereken dosyaları indirir; veri depoya konmaz. Bölümlerin `veri/`
-klasörleri `.gitignore` ile dışarıda tutulur. Ayrıntılar için
-[VERI_LISANSLARI.md](VERI_LISANSLARI.md) dosyasına bakın.
+Kitapta gerçek öğrencilere ait hiçbir veri kullanmadık. Öğrenci notlarını, okul terki
+kayıtlarını, ders geri bildirimlerini ve etkinlik dizilerini defterlerdeki kod sabit bir
+tohumla üretir. Kullandığımız tek gerçek veri seti Google'ın Quick, Draw! çizimleridir
+(CC BY 4.0). Bölüm 9, 10, 12 ve 13'ün defterleri gereken dosyaları kendileri indirir,
+veri depoya konmaz ve bölümlerin `veri/` klasörleri `.gitignore` ile dışarıda tutulur.
+Ayrıntılar için [VERI_LISANSLARI.md](VERI_LISANSLARI.md) dosyasına bakabilirsiniz.
 
 ## Önceki sürüm
 
-Deponun önceki içeriği `v1-arsiv` etiketiyle ve `main` dalında korunur. Kitabın yeni
-kodu `v2` dalındadır. Önceki sürümün Zenodo kaydı: https://doi.org/10.5281/zenodo.19015554
+Deponun önceki içeriği `v1-arsiv` etiketiyle ve `main` dalında korunuyor, kitabın yeni
+kodu ise `v2` dalında. Önceki sürümün Zenodo kaydı: https://doi.org/10.5281/zenodo.19015554
 
 ## Lisans
 
