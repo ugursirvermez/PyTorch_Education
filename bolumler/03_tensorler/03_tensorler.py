@@ -33,7 +33,7 @@ for eksen, (satir, sutun, katman), baslik in zip(
                                           edgecolor="black"))
     eksen.set_xlim(-0.3, 5); eksen.set_ylim(-0.3, 4.2)
     eksen.set_aspect("equal"); eksen.axis("off"); eksen.set_title(baslik)
-fig.suptitle("Şekil 3.1 Tensörün boyut sayısı ve şekli")
+fig.suptitle("Tensörün boyut sayısı ve şekli")
 fig.savefig("sekil_3_1_tensor_boyutlari.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 3.2 Tensör oluşturmak ve veri türleri
@@ -124,7 +124,7 @@ plt.hist(ders_notu.numpy(), bins=torch.arange(30, 101, 5).numpy(), edgecolor="bl
 for s in sinirlar:
     plt.axvline(s.item(), color="gray", linestyle="--")
 plt.xlabel("Ağırlıklı ders notu"); plt.ylabel("Öğrenci sayısı")
-plt.title("Şekil 3.2 Ders notlarının dağılımı ve harf sınırları")
+plt.title("Ders notlarının dağılımı ve harf sınırları")
 plt.savefig("sekil_3_2_ders_notu.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 3.8 Şekil değiştirmek: reshape, unsqueeze, permute, cat, stack
@@ -180,7 +180,7 @@ for i in range(4):
     for j in range(4):
         eksen.text(j, i, f"{korelasyon[i, j]:.2f}", ha="center", va="center",
                     color="white" if korelasyon[i, j] > 0.7 else "black")
-fig.colorbar(resim); eksen.set_title("Şekil 3.3 Değerlendirmeler arası korelasyon")
+fig.colorbar(resim); eksen.set_title("Değerlendirmeler arası korelasyon")
 fig.savefig("sekil_3_3_korelasyon.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 risk = (ders_notu < 60) | (notlar[:, 3] < 45)

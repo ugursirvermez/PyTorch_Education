@@ -67,7 +67,7 @@ eksen.annotate("", xy=(1.5, 1.0), xytext=(7.5, 1.0),
 eksen.text(4.5, -0.2, "backward(): gradyanlar zincir kuralıyla geriye akar", color="#d62728",
            ha="center")
 eksen.set_xlim(-0.6, 8.2); eksen.set_ylim(-0.45, 2.9); eksen.axis("off")
-eksen.set_title("Şekil 4.1 k = (w·x + b − y)² için hesaplama grafiği")
+eksen.set_title("k = (w·x + b − y)² için hesaplama grafiği")
 fig.savefig("sekil_4_1_hesaplama_grafigi.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 4.4 Gradyanlar birikir
@@ -157,7 +157,7 @@ plt.figure(figsize=(7, 4))
 for oran, kayiplar in egriler.items():
     plt.plot(kayiplar[:300], label=f"öğrenme oranı {oran}")
 plt.yscale("log"); plt.ylim(10, 1e5); plt.xlabel("Adım"); plt.ylabel("Kayıp (MSE)")
-plt.legend(); plt.title("Şekil 4.2 Öğrenme oranına göre kayıp")
+plt.legend(); plt.title("Öğrenme oranına göre kayıp")
 plt.savefig("sekil_4_2_ogrenme_orani.png", dpi=200, bbox_inches="tight"); plt.close()
 
 ws = torch.linspace(-1, 8, 200); bs = torch.linspace(-5, 60, 200)
@@ -170,7 +170,7 @@ plt.plot(yol[:, 0].numpy(), yol[:, 1].numpy(), "o-", color="#d62728", markersize
          label="Gradyan inişinin yolu (öğrenme oranı 0.01)")
 plt.plot(kesin[0].item(), kesin[1].item(), "k*", markersize=14, label="En küçük kareler çözümü")
 plt.xlabel("w (eğim)"); plt.ylabel("b (kesişim)"); plt.legend(loc="upper right")
-plt.title("Şekil 4.3 Kayıp yüzeyi ve gradyan inişinin yolu")
+plt.title("Kayıp yüzeyi ve gradyan inişinin yolu")
 plt.savefig("sekil_4_3_kayip_yuzeyi.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 4.10 Ölçeklemek yolu kısaltır
@@ -207,5 +207,5 @@ with torch.no_grad():
     plt.plot(cizgi.numpy(), (w * cizgi + b).numpy(), color="#d62728",
              label=f"puan = {w.item():.2f} · saat + {b.item():.2f}")
 plt.xlabel("Haftalık çalışma saati"); plt.ylabel("Sınav puanı"); plt.legend()
-plt.title("Şekil 4.4 Gradyan inişiyle bulunan doğru")
+plt.title("Gradyan inişiyle bulunan doğru")
 plt.savefig("sekil_4_4_dogru.png", dpi=200, bbox_inches="tight"); plt.close()

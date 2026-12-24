@@ -76,7 +76,7 @@ for metin, (x, y) in list(girdiler.items()) + [("tahmini\npuan", cikti)]:
     eksen.text(x, y, metin, ha="center", va="center", fontsize=11)
 eksen.text(cikti[0], cikti[1] - r - 0.1, "+ b (sapma)", ha="center", fontsize=12)
 eksen.set_xlim(0, 1.6); eksen.set_ylim(0, 1); eksen.set_aspect("equal"); eksen.axis("off")
-eksen.set_title("Şekil 5.1 Tek doğrusal katmanlı model: ŷ = w₁·saat + w₂·devam + b")
+eksen.set_title("Tek doğrusal katmanlı model: ŷ = w₁·saat + w₂·devam + b")
 fig.savefig("sekil_5_1_model.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 5.4-5.5 Kayıp, iyileştirici ve eğitim döngüsü
@@ -107,7 +107,7 @@ import matplotlib.pyplot as plt
 plt.plot(gecmis["egitim"], label="Eğitim")
 plt.plot(gecmis["test"], label="Test")
 plt.xlabel("Dönem"); plt.ylabel("Kayıp (MSE, ölçekli)"); plt.legend()
-plt.title("Şekil 5.2 Kaybın dönemlere göre değişimi")
+plt.title("Kaybın dönemlere göre değişimi")
 plt.savefig("sekil_5_2_kayip.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 5.6 Test verisinde değerlendirme
@@ -123,7 +123,7 @@ print(f"Test ortalama mutlak hata: {mae:.2f} puan")
 plt.scatter(y_test, tahmin_puan, alpha=0.7)
 plt.plot([0, 100], [0, 100], linestyle="--")
 plt.xlabel("Gerçek puan"); plt.ylabel("Tahmin edilen puan")
-plt.title("Şekil 5.3 Test öğrencilerinde gerçek ve tahmin edilen puan")
+plt.title("Test öğrencilerinde gerçek ve tahmin edilen puan")
 plt.savefig("sekil_5_3_tahmin.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 5.7 Öğrenilen ağırlıkları yorumlamak
@@ -133,7 +133,7 @@ w_orijinal = w * y_std / x_std
 b_orijinal = y_ort + y_std * b - (w_orijinal * x_ort).sum()
 print(f"Çalışma saati katsayısı: {w_orijinal[0]:.2f}  (veriyi üretirken: 3.00)")
 print(f"Devam oranı katsayısı : {w_orijinal[1]:.2f}  (veriyi üretirken: 35.00)")
-print(f"Sabit terim           : {b_orijinal:.2f}  (veriyi üretirken: 15.00)")
+print(f"Sapma terimi          : {b_orijinal:.2f}  (veriyi üretirken: 15.00)")
 
 # %% 5.8 Gizli katmanlı model
 class PuanTahminciDerin(nn.Module):

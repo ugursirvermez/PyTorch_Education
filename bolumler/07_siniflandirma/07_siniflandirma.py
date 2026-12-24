@@ -168,7 +168,7 @@ for e, o in zip(esikler, tarama):
 eks[1].axhline(y_dogr.mean(), color="gray", linestyle=":", label="Rastgele tahmin (terk oranı)")
 eks[1].set_xlabel("Duyarlılık"); eks[1].set_ylabel("Kesinlik"); eks[1].set_ylim(0, 1.02)
 eks[1].legend(loc="lower left"); eks[1].set_title("(b) Kesinlik–duyarlılık eğrisi")
-fig.suptitle("Şekil 7.1 Eşik seçimi (doğrulama kümesi)")
+fig.suptitle("Eşik seçimi (doğrulama kümesi)")
 fig.tight_layout()
 fig.savefig("sekil_7_1_esik_secimi.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
@@ -232,7 +232,7 @@ for ax, m, baslik in [(eks[0], m3, "(a) Ağırlıksız"), (eks[1], m3a, "(b) Sı
                     va="center", color="white" if oran[i, j] > 0.6 else "black")
     ax.set_xticks(range(3), SINIFLAR); ax.set_yticks(range(3), SINIFLAR)
     ax.set_xlabel("Tahmin"); ax.set_ylabel("Gerçek"); ax.set_title(baslik)
-fig.suptitle("Şekil 7.2 Üç sınıflı modelin karışıklık matrisleri (doğrulama kümesi)")
+fig.suptitle("Üç sınıflı modelin karışıklık matrisleri (doğrulama kümesi)")
 fig.tight_layout()
 fig.savefig("sekil_7_2_karisiklik.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
@@ -261,7 +261,7 @@ for k, (grup, renk) in enumerate([("Çalışmayan", "tab:blue"), ("Çalışan", 
     ax.bar_label(cubuklar, fmt="%.2f", padding=2)
 ax.set_xticks(range(len(olcutler)), [e for _, e in olcutler])
 ax.set_ylim(0, 1.1); ax.set_ylabel("Değer"); ax.legend()
-ax.set_title(f"Şekil 7.3 Çalışan ve çalışmayan öğrencilerde hatalar (eşik {secilen_esik})")
+ax.set_title(f"Çalışan ve çalışmayan öğrencilerde hatalar (eşik {secilen_esik})")
 fig.tight_layout()
 fig.savefig("sekil_7_3_gruplar.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 

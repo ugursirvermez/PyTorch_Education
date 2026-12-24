@@ -19,7 +19,7 @@ eksen.text(0, 0.95, "Çok katmanlı sinir ağları", ha="center", fontsize=9)
 eksen.text(0, 2.35, "Veriden öğrenen yöntemler", ha="center", fontsize=9)
 eksen.text(0, 3.5, "Akıllı davranış gösteren her sistem", ha="center", fontsize=9)
 eksen.set_xlim(-3.4, 3.4); eksen.set_ylim(-0.1, 4.4); eksen.axis("off")
-eksen.set_title("Şekil 1.1 Yapay zekâ, makine öğrenmesi ve derin öğrenme")
+eksen.set_title("Yapay zekâ, makine öğrenmesi ve derin öğrenme")
 fig.savefig("sekil_1_1_ic_ice_alanlar.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 1.2 Geleneksel programlama ve makine öğrenmesi
@@ -40,7 +40,7 @@ for eksen, baslik, girdiler, cikti in [
                bbox=dict(boxstyle="round,pad=0.4", facecolor="#9ecae1"))
     eksen.set_xlim(0, 6.0); eksen.set_ylim(0.2, 2.1); eksen.axis("off")
     eksen.set_title(baslik)
-fig.suptitle("Şekil 1.2 Geleneksel programlama ile makine öğrenmesinin karşılaştırması", y=1.1)
+fig.suptitle("Geleneksel programlama ile makine öğrenmesinin karşılaştırması", y=1.1)
 fig.savefig("sekil_1_2_programlama_ogrenme.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 1.3 Kuralı yazmak mı, veriden öğrenmek mi?
@@ -76,7 +76,7 @@ plt.plot(list(sonuclar.keys()), list(sonuclar.values()), "o-")
 plt.axvline(3, color="gray", linestyle="--", label="Öğretmenin eşiği (3)")
 plt.axvline(en_iyi, color="#d62728", linestyle="--", label=f"Öğrenilen eşik ({en_iyi})")
 plt.xlabel("Eşik (haftalık giriş sayısı)"); plt.ylabel("Doğruluk"); plt.legend()
-plt.title("Şekil 1.3 Eşiğe göre kuralın doğruluğu")
+plt.title("Eşiğe göre kuralın doğruluğu")
 plt.savefig("sekil_1_3_esik_dogruluk.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 1.4 Kısa bir zaman çizelgesi
@@ -95,5 +95,5 @@ for yil, olay, yon, hiza in olaylar:
     eksen.text(yil, yon * 0.68, f"{yil}\n{olay}" if yon > 0 else f"{olay}\n{yil}", ha=hiza,
                va="bottom" if yon > 0 else "top", fontsize=8.5)
 eksen.set_xlim(1948, 2031); eksen.set_ylim(-1.6, 1.6); eksen.axis("off")
-eksen.set_title("Şekil 1.4 Yapay zekâ, derin öğrenme ve düzenlemelerde seçilmiş dönüm noktaları")
+eksen.set_title("Yapay zekâ, derin öğrenme ve düzenlemelerde seçilmiş dönüm noktaları")
 fig.savefig("sekil_1_4_zaman_cizelgesi.png", dpi=200, bbox_inches="tight"); plt.close(fig)

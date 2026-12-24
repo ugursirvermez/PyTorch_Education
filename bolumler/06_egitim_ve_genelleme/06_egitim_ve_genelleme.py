@@ -111,7 +111,7 @@ plt.plot(gecmis_buyuk["dogrulama"], label="Doğrulama")
 plt.axvline(en_iyi, color="gray", linestyle="--",
             label=f"En düşük doğrulama kaybı (dönem {en_iyi})")
 plt.ylim(0, 0.4); plt.xlabel("Dönem"); plt.ylabel("Kayıp (MSE, ölçekli)")
-plt.legend(); plt.title("Şekil 6.1 Aşırı öğrenen modelin kayıp eğrileri")
+plt.legend(); plt.title("Aşırı öğrenen modelin kayıp eğrileri")
 plt.savefig("sekil_6_1_asiri_ogrenme.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 6.5 Kapasite: doğrusal model ile karşılaştırma
@@ -141,7 +141,7 @@ plt.plot(range(len(lamlar)), [sonuclar[l][0] for l in lamlar], marker="o", label
 plt.plot(range(len(lamlar)), [sonuclar[l][1] for l in lamlar], marker="o", label="Doğrulama")
 plt.xticks(range(len(lamlar)), [str(l) for l in lamlar])
 plt.xlabel("Ağırlık azaltma katsayısı λ"); plt.ylabel("MAE (puan)"); plt.legend()
-plt.title("Şekil 6.2 Ağırlık azaltmanın eğitim ve doğrulama hatasına etkisi")
+plt.title("Ağırlık azaltmanın eğitim ve doğrulama hatasına etkisi")
 plt.savefig("sekil_6_2_agirlik_azaltma.png", dpi=200, bbox_inches="tight"); plt.close()
 
 # %% 6.7 Seyreltme (dropout)
@@ -205,7 +205,7 @@ ust.axvline(gecmis_son["en_iyi_donem"], color="gray", linestyle="--", label="Sak
 ust.set_ylim(0, 0.4); ust.set_ylabel("Kayıp (MSE, ölçekli)"); ust.legend()
 alt.step(range(len(gecmis_son["lr"])), gecmis_son["lr"], where="post")
 alt.set_yscale("log"); alt.set_ylabel("Öğrenme oranı"); alt.set_xlabel("Dönem")
-fig.suptitle("Şekil 6.3 Zamanlayıcı ve erken durdurma ile eğitim")
+fig.suptitle("Zamanlayıcı ve erken durdurma ile eğitim")
 fig.savefig("sekil_6_3_erken_durdurma.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 # %% 6.10 Seçim doğrulamayla, son söz testle
